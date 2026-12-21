@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-11T23:30:33.158Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "build": "C:\\Users\\orlan\\.copilot\\session-state\\6bcc9545-d2f7-4a22-87f0-d115ace487fa\\files\\release2-baseline\\dist",
+  "url": "/pt/?qa=final",
+  "runs": 5,
+  "median": {
+    "lcpMs": 1652,
+    "lcpElement": "p.sub hero-reveal",
+    "cls": 0,
+    "longTaskMs": 738,
+    "transfer": {
+      "js": 55358,
+      "html": 6442,
+      "css": 4324,
+      "fonts": 81644,
+      "images": 271200,
+      "other": 0,
+      "total": 418968
+    },
+    "mainThread": {
+      "scriptingMs": 713.19,
+      "styleMs": 368.806,
+      "layoutMs": 3.263,
+      "paintMs": 29.491,
+      "compositeMs": 0
+    },
+    "scroll": {
+      "rafP50Ms": 7,
+      "rafP95Ms": 13.9,
+      "framesOver16_7": 1.482,
+      "framesOver33": 0.139
+    }
+  },
+  "stdDev": {
+    "lcpMs": 177.603604,
+    "cls": 0,
+    "longTaskMs": 792.776488,
+    "transfer.js": 60,
+    "transfer.html": 0,
+    "transfer.css": 0,
+    "transfer.fonts": 0,
+    "transfer.images": 0,
+    "transfer.total": 60,
+    "mainThread.scriptingMs": 153.791128,
+    "mainThread.styleMs": 78.269228,
+    "mainThread.layoutMs": 2.886238,
+    "mainThread.paintMs": 18.108688,
+    "mainThread.compositeMs": 0,
+    "scroll.rafP50Ms": 0.04899,
+    "scroll.rafP95Ms": 3.413151,
+    "scroll.framesOver16_7": 0.812553,
+    "scroll.framesOver33": 0.224383
+  },
+  "rawRuns": [
+    {
+      "run": 1,
+      "lcpMs": 1976,
+      "lcpElement": "img.exploded-layer",
+      "cls": 0,
+      "longTaskMs": 152,
+      "transfer": {
+        "js": 55508,
+        "html": 6442,
+        "css": 4324,
+        "fonts": 81644,
+        "images": 271200,
+        "other": 0,
+        "total": 419118
+      },
+      "mainThread": {
+        "scriptingMs": 729.932,
+        "styleMs": 368.806,
+        "layoutMs": 1.036,
+        "paintMs": 30.332,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 13.9,
+        "framesOver16_7": 1.482,
+        "framesOver33": 0.539,
+        "frames": 742,
+        "scrollPixels": 4409
+      }
+    },
+    {
+      "run": 2,
+      "lcpMs": 1704,
+      "lcpElement": "p.sub hero-reveal",
+      "cls": 0,
+      "longTaskMs": 738,
+      "transfer": {
+        "js": 55358,
+        "html": 6442,
+        "css": 4324,
+        "fonts": 81644,
+        "images": 271200,
+        "other": 0,
+        "total": 418968
+      },
+      "mainThread": {
+        "scriptingMs": 414.453,
+        "styleMs": 250.006,
+        "layoutMs": 2.639,
+        "paintMs": 19.793,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7,
+        "framesOver16_7": 0,
+        "framesOver33": 0,
+        "frames": 855,
+        "scrollPixels": 5527
+      }
+    },
+    {
+      "run": 3,
+      "lcpMs": 1456,
+      "lcpElement": "p.sub hero-reveal",
+      "cls": 0,
+      "longTaskMs": 510,
+      "transfer": {
+        "js": 55358,
+        "html": 6442,
+        "css": 4324,
+        "fonts": 81644,
+        "images": 271200,
+        "other": 0,
+        "total": 418968
+      },
+      "mainThread": {
+        "scriptingMs": 489.845,
+        "styleMs": 309.996,
+        "layoutMs": 5.238,
+        "paintMs": 29.491,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7,
+        "framesOver16_7": 0,
+        "framesOver33": 0,
+        "frames": 851,
+        "scrollPixels": 5527
+      }
+    },
+    {
+      "run": 4,
+      "lcpMs": 1540,
+      "lcpElement": "p.sub hero-reveal",
+      "cls": 0,
+      "longTaskMs": 904,
+      "transfer": {
+        "js": 55358,
+        "html": 6442,
+        "css": 4324,
+        "fonts": 81644,
+        "images": 271200,
+        "other": 0,
+        "total": 418968
+      },
+      "mainThread": {
+        "scriptingMs": 713.19,
+        "styleMs": 379.045,
+        "layoutMs": 3.263,
+        "paintMs": 23.813,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 14,
+        "framesOver16_7": 1.528,
+        "framesOver33": 0.139,
+        "frames": 720,
+        "scrollPixels": 4557
+      }
+    },
+    {
+      "run": 5,
+      "lcpMs": 1652,
+      "lcpElement": "p.sub hero-reveal",
+      "cls": 0,
+      "longTaskMs": 2455,
+      "transfer": {
+        "js": 55358,
+        "html": 6442,
+        "css": 4324,
+        "fonts": 81644,
+        "images": 271200,
+        "other": 0,
+        "total": 418968
+      },
+      "mainThread": {
+        "scriptingMs": 817.868,
+        "styleMs": 484.906,
+        "layoutMs": 9.427,
+        "paintMs": 70.093,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 14,
+        "framesOver16_7": 1.89,
+        "framesOver33": 0.436,
+        "frames": 688,
+        "scrollPixels": 4606
+      }
+    }
+  ]
+}

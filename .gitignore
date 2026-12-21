@@ -19,6 +19,9 @@
 
 # production
 /build
+/dist
+/release/*.zip
+/package.ps1
 
 # misc
 .DS_Store
@@ -46,3 +49,5 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+/release

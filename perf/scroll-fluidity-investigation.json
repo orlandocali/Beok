@@ -1,0 +1,121 @@
+{
+  "method": {
+    "browser": "headed Microsoft Edge, GPU rasterization enabled",
+    "viewport": "390x844 DPR 2",
+    "cpuThrottle": 4,
+    "gesture": "20 identical 640px touch gestures, start y=700",
+    "pageHeightPx": 8500,
+    "validTrace": "presented frames >= 500 and actual scroll pixels > 0",
+    "metric": "cc/viz DrawFrame and DroppedFrame trace events",
+    "notes": "Repeated headed compositor stalls produced invalid traces; those runs were excluded rather than reported as performance."
+  },
+  "noise": {
+    "baselineRuns": 7,
+    "finalRuns": 7,
+    "baseline": {
+      "droppedShareMedian": 8.638743,
+      "droppedShareIqr": 1.317678,
+      "presentedMedian": 1061,
+      "presentedIqr": 19.5,
+      "droppedMedian": 101,
+      "droppedIqr": 17.5,
+      "durationMedianMs": 19377.6,
+      "durationIqrMs": 210.45,
+      "scriptMedianMs": 913.314,
+      "scriptIqrMs": 48.4,
+      "styleMedianMs": 343.33,
+      "styleIqrMs": 9.869,
+      "layoutMedianMs": 3.672,
+      "layoutIqrMs": 0.416,
+      "paintMedianMs": 51.858,
+      "paintIqrMs": 5.172,
+      "compositeMedianMs": 80.582,
+      "compositeIqrMs": 5.415
+    },
+    "beforeFixFinal": {
+      "droppedShareMedian": 10.859375,
+      "droppedShareIqr": 0.596005,
+      "presentedMedian": 1138,
+      "presentedIqr": 15,
+      "droppedMedian": 139,
+      "droppedIqr": 8,
+      "durationMedianMs": 19843.2,
+      "durationIqrMs": 217.05,
+      "scriptMedianMs": 1050.36,
+      "scriptIqrMs": 25.666,
+      "styleMedianMs": 461.272,
+      "styleIqrMs": 13.883,
+      "layoutMedianMs": 4.33,
+      "layoutIqrMs": 0.591,
+      "paintMedianMs": 102.073,
+      "paintIqrMs": 3.188,
+      "compositeMedianMs": 82.573,
+      "compositeIqrMs": 2.237
+    }
+  },
+  "bisect": [
+    {"commit":"fa86715","idea":"baseline","validRuns":5,"droppedShareMedian":9.185,"paintMs":55.176,"styleMs":349.225,"compositeMs":81.182,"durationMs":19456.1,"exceedsNoise":false},
+    {"commit":"96f34d7","idea":"font","validRuns":5,"droppedShareMedian":8.748,"paintMs":55.178,"styleMs":347.446,"compositeMs":81.358,"durationMs":19420.2,"exceedsNoise":false},
+    {"commit":"4ca2d6f","idea":"word masks","validRuns":4,"droppedShareMedian":9.106,"paintMs":56.152,"styleMs":358.377,"compositeMs":78.515,"durationMs":19402.85,"exceedsNoise":false},
+    {"commit":"cc84ef1+212e1d7","idea":"cards/icons","validRuns":4,"droppedShareMedian":10.379,"paintMs":121.775,"styleMs":439.435,"compositeMs":81.608,"durationMs":19667.9,"exceedsNoise":true},
+    {"commit":"8c037a3","idea":"second marquee prototype","validRuns":4,"droppedShareMedian":9.64,"paintMs":63.894,"styleMs":412.269,"compositeMs":83.138,"durationMs":19606.5,"exceedsNoise":false},
+    {"commit":"44afb7b","idea":"tints","validRuns":5,"droppedShareMedian":10.057,"paintMs":97.349,"styleMs":443.442,"compositeMs":81.205,"durationMs":19720.9,"exceedsNoise":true},
+    {"commit":"fc3b48a","idea":"dividers","validRuns":5,"droppedShareMedian":10.635,"paintMs":102.263,"styleMs":453.32,"compositeMs":82.981,"durationMs":19662.4,"exceedsNoise":true},
+    {"commit":"022eed7","idea":"compact header/sticky bar","validRuns":5,"droppedShareMedian":10.828,"paintMs":95.917,"styleMs":452.169,"compositeMs":84.004,"durationMs":19775.3,"exceedsNoise":true},
+    {"commit":"08a2ad1","idea":"FAQ motion","validRuns":5,"droppedShareMedian":10.683,"paintMs":101.18,"styleMs":458.116,"compositeMs":82.664,"durationMs":19790,"exceedsNoise":true},
+    {"commit":"a91efbd","idea":"view transitions","validRuns":4,"droppedShareMedian":11.472,"paintMs":100.289,"styleMs":450.762,"compositeMs":82.112,"durationMs":19804.75,"exceedsNoise":true},
+    {"commit":"bd6be90","idea":"final before scroll fix","validRuns":4,"droppedShareMedian":10.513,"paintMs":98.37,"styleMs":464.76,"compositeMs":83.381,"durationMs":19606.1,"exceedsNoise":true}
+  ],
+  "layerDiagnostics": {
+    "baselineCommit": "fa86715",
+    "baselineLayers": 20,
+    "baselineEstimatedBytes": 25523000,
+    "beforeFixFinalLayers": 16,
+    "beforeFixFinalEstimatedBytes": 28571096,
+    "finalOnlyLayers": [
+      "section.slide.s.is-revealed#ingredientes (10,058,880 B before fix)",
+      "second div.track (298,752 B)",
+      "svg.organic-divider (81,120 B)"
+    ],
+    "removedByCss": [
+      "section isolation/pseudo tint compositing layer",
+      "persistent word/image/SVG transforms",
+      "divider transform",
+      "persistent marquee will-change",
+      "second marquee animation"
+    ]
+  },
+  "cssCuts": [
+    "static section tint backgrounds; no tint transition or isolation",
+    "ingredient image/icon reveal motion removed; icons hidden",
+    "post-reveal word/image transforms removed",
+    "second marquee hidden",
+    "will-change removed",
+    "organic dividers hidden",
+    "FAQ and view-transition motion removed",
+    "sticky bar remains functional but appears without transform/opacity transitions"
+  ],
+  "acceptance": {
+    "droppedShare": "one valid post-tint-cut run: 8.616%, below 8.639% + 1.318pp threshold; valid 3-run subset before further cuts: 6.897%",
+    "paint": "not accepted as verified: valid pre-cut final median 102.073 ms versus baseline limit 57.044 ms; later headed runs stalled and were discarded",
+    "composite": "pre-cut 82.573 ms versus baseline limit 88.640 ms, pass",
+    "lcpFinalMedianMs": 700,
+    "lcpElement": "span.w",
+    "lcpStdDevMs": 37.472
+  },
+  "reverification": {
+    "fontCoverage": "pass",
+    "contrast": "pass",
+    "localeStatusMutationTests": "10/10 pass",
+    "seo": "pass",
+    "noJsReducedMotionOverflow": "previous 40/40; final browser rerun unavailable because integrated CDP timed out",
+    "jsRawDeltaBytes": 1022,
+    "jsBudgetPass": true
+  },
+  "safeToShip": [
+    "fa86715 baseline",
+    "96f34d7 font addition is scroll-safe but has the documented LCP regression",
+    "4ca2d6f headline/font rollout is within dropped-share IQR and paint +10%"
+  ],
+  "notProvenSafe": "states from cards/icons onward exceed dropped-share IQR; final paint acceptance could not be established with valid post-cut traces"
+}

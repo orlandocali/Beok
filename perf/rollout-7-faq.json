@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-12T00:37:49.698Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "build": "C:\\Users\\orlan\\Documents\\Code\\Github\\Beok\\Beok\\dist",
+  "url": "/pt/?qa=final",
+  "runs": 5,
+  "median": {
+    "lcpMs": 704,
+    "lcpElement": "span.w",
+    "cls": 0,
+    "longTaskMs": 266,
+    "transfer": {
+      "js": 55711,
+      "html": 7138,
+      "css": 5278,
+      "fonts": 107083,
+      "images": 271200,
+      "other": 0,
+      "total": 446410
+    },
+    "mainThread": {
+      "scriptingMs": 710.002,
+      "styleMs": 401.58,
+      "layoutMs": 4.766,
+      "paintMs": 22.684,
+      "compositeMs": 0
+    },
+    "scroll": {
+      "rafP50Ms": 7,
+      "rafP95Ms": 13.9,
+      "framesOver16_7": 1.583,
+      "framesOver33": 0.267
+    }
+  },
+  "stdDev": {
+    "lcpMs": 45.353721,
+    "cls": 0,
+    "longTaskMs": 157.259785,
+    "transfer.js": 58.194158,
+    "transfer.html": 0,
+    "transfer.css": 0,
+    "transfer.fonts": 0,
+    "transfer.images": 0,
+    "transfer.total": 58.194158,
+    "mainThread.scriptingMs": 79.185483,
+    "mainThread.styleMs": 41.57417,
+    "mainThread.layoutMs": 2.822523,
+    "mainThread.paintMs": 5.696078,
+    "mainThread.compositeMs": 0,
+    "scroll.rafP50Ms": 0.04,
+    "scroll.rafP95Ms": 2.730275,
+    "scroll.framesOver16_7": 0.465497,
+    "scroll.framesOver33": 0.225806
+  },
+  "rawRuns": [
+    {
+      "run": 1,
+      "lcpMs": 780,
+      "lcpElement": "span.w",
+      "cls": 0,
+      "longTaskMs": 139,
+      "transfer": {
+        "js": 55861,
+        "html": 7138,
+        "css": 5278,
+        "fonts": 107083,
+        "images": 271200,
+        "other": 0,
+        "total": 446560
+      },
+      "mainThread": {
+        "scriptingMs": 568.621,
+        "styleMs": 345.256,
+        "layoutMs": 3.341,
+        "paintMs": 24.253,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7.1,
+        "framesOver16_7": 0.483,
+        "framesOver33": 0.362,
+        "frames": 829,
+        "scrollPixels": 5330
+      }
+    },
+    {
+      "run": 2,
+      "lcpMs": 696,
+      "lcpElement": "span.w",
+      "cls": 0,
+      "longTaskMs": 266,
+      "transfer": {
+        "js": 55740,
+        "html": 7138,
+        "css": 5278,
+        "fonts": 107083,
+        "images": 271200,
+        "other": 0,
+        "total": 446439
+      },
+      "mainThread": {
+        "scriptingMs": 757.556,
+        "styleMs": 469.126,
+        "layoutMs": 4.766,
+        "paintMs": 34.988,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 14,
+        "framesOver16_7": 1.23,
+        "framesOver33": 0.137,
+        "frames": 732,
+        "scrollPixels": 5000
+      }
+    },
+    {
+      "run": 3,
+      "lcpMs": 684,
+      "lcpElement": "span.w",
+      "cls": 0,
+      "longTaskMs": 180,
+      "transfer": {
+        "js": 55711,
+        "html": 7138,
+        "css": 5278,
+        "fonts": 107083,
+        "images": 271200,
+        "other": 0,
+        "total": 446410
+      },
+      "mainThread": {
+        "scriptingMs": 671.65,
+        "styleMs": 371.437,
+        "layoutMs": 4.577,
+        "paintMs": 18.694,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 13.9,
+        "framesOver16_7": 1.583,
+        "framesOver33": 0.792,
+        "frames": 758,
+        "scrollPixels": 4754
+      }
+    },
+    {
+      "run": 4,
+      "lcpMs": 704,
+      "lcpElement": "span.w",
+      "cls": 0,
+      "longTaskMs": 568,
+      "transfer": {
+        "js": 55711,
+        "html": 7138,
+        "css": 5278,
+        "fonts": 107083,
+        "images": 271200,
+        "other": 0,
+        "total": 446410
+      },
+      "mainThread": {
+        "scriptingMs": 710.002,
+        "styleMs": 407.344,
+        "layoutMs": 7.537,
+        "paintMs": 20.562,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 13.9,
+        "framesOver16_7": 1.688,
+        "framesOver33": 0.26,
+        "frames": 770,
+        "scrollPixels": 5067
+      }
+    },
+    {
+      "run": 5,
+      "lcpMs": 792,
+      "lcpElement": "span.w",
+      "cls": 0,
+      "longTaskMs": 405,
+      "transfer": {
+        "js": 55711,
+        "html": 7138,
+        "css": 5278,
+        "fonts": 107083,
+        "images": 271200,
+        "other": 0,
+        "total": 446410
+      },
+      "mainThread": {
+        "scriptingMs": 799.425,
+        "styleMs": 401.58,
+        "layoutMs": 11.222,
+        "paintMs": 22.684,
+        "compositeMs": 0
+      },
+      "scroll": {
+        "rafP50Ms": 7,
+        "rafP95Ms": 13.9,
+        "framesOver16_7": 1.736,
+        "framesOver33": 0.267,
+        "frames": 749,
+        "scrollPixels": 4951
+      }
+    }
+  ]
+}

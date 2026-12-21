@@ -1,0 +1,59 @@
+{
+  "siteUrl": {
+    "production": "https://www.beoknatura.com",
+    "staging": "https://pagina.beoknatura.com"
+  },
+  "defaultLocale": "es",
+  "contact": {
+    "email": "ventas@beoknatura.com",
+    "phone": "+529813673679",
+    "phoneDisplayFormat": "+52 ### ### ####"
+  },
+  "locales": {
+    "es": {
+      "path": "/",
+      "hreflang": "es",
+      "ogLocale": "es_MX",
+      "status": "reviewed",
+      "name": "Español",
+      "code": "ES",
+      "buy": { "amazon": "https://a.co/d/0je3MiH3", "whatsapp": true, "email": true, "note": "" }
+    },
+    "en": {
+      "path": "/en/",
+      "hreflang": "en",
+      "ogLocale": "en_US",
+      "status": "reviewed",
+      "name": "English",
+      "code": "EN",
+      "buy": { "amazon": "https://a.co/d/0je3MiH3", "whatsapp": true, "email": true, "note": "" }
+    },
+    "fr": {
+      "path": "/fr/",
+      "hreflang": "fr",
+      "ogLocale": "fr_FR",
+      "status": "preview",
+      "name": "Français",
+      "code": "FR",
+      "buy": { "amazon": null, "whatsapp": true, "email": true, "note": "Amazon México is not purchasable from this market; client to confirm" }
+    },
+    "de": {
+      "path": "/de/",
+      "hreflang": "de",
+      "ogLocale": "de_DE",
+      "status": "preview",
+      "name": "Deutsch",
+      "code": "DE",
+      "buy": { "amazon": null, "whatsapp": true, "email": true, "note": "Amazon México is not purchasable from this market; client to confirm" }
+    },
+    "pt": {
+      "path": "/pt/",
+      "hreflang": "pt-BR",
+      "ogLocale": "pt_BR",
+      "status": "preview",
+      "name": "Português",
+      "code": "PT",
+      "buy": { "amazon": null, "whatsapp": true, "email": true, "note": "Amazon México is not purchasable from this market; client to confirm" }
+    }
+  }
+}

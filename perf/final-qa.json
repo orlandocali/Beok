@@ -1,0 +1,28 @@
+{
+  "noJsAndReducedMotionCases": 40,
+  "noJsAndReducedMotionPasses": 40,
+  "mobileAction": {
+    "headerHeightPx": 64,
+    "amazonLocaleUsesAmazon": true,
+    "noAmazonLocaleUsesWhatsApp": true,
+    "visibleAfterHero": true,
+    "hiddenAtBuy": true,
+    "hiddenAtFooter": true
+  },
+  "faq": {
+    "openAnimation": true,
+    "closeAnimation": true,
+    "reducedMotionImmediateToggle": true
+  },
+  "languageTransition": {
+    "supported": true,
+    "normalNavigationMs": 2104,
+    "reducedMotionNavigationMs": 2196,
+    "navigationBlocked": false
+  },
+  "newCssDisabled": "readable and laid out in German at 390 px",
+  "notes": [
+    "Real iPhone, Instagram WebView, and Chrome 79 rendering remain unverified.",
+    "The existing scroll-driven progress enhancement remains an unchanged pre-existing feature."
+  ]
+}

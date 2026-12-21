@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BEOK compact header approval mock</title>
+    <style>
+      @font-face {
+        font-family: Fraunces;
+        src: url("../assets/fonts/fraunces-latin.woff2") format("woff2");
+        font-weight: 560;
+      }
+      @font-face {
+        font-family: Montserrat;
+        src: url("../assets/fonts/montserrat-latin.woff2") format("woff2");
+        font-weight: 400 700;
+      }
+      :root {
+        box-sizing: border-box;
+        color: #76428c;
+        background: #fbfbf3;
+        font: 16px/1.5 Montserrat, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        padding: 10px 16px;
+        background: #fbfbf3;
+        border-bottom: 1px solid #e2d9e6;
+      }
+      .logo {
+        margin-right: auto;
+        color: #76428c;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-decoration: none;
+        font-size: 24px;
+      }
+      button, a.control {
+        display: inline-grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 44px;
+        color: #76428c;
+        background: transparent;
+        border: 1px solid #76428c;
+        border-radius: 999px;
+        text-decoration: none;
+        margin-left: 8px;
+      }
+      main { padding: 44px 20px 60px; min-height: 760px; }
+      .approval {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        color: #071f26;
+        background: #e7ffc8;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+      }
+      h1 {
+        margin: 0 0 18px;
+        font: 560 45px/.98 Fraunces, Georgia, serif;
+        color: #76428c;
+      }
+      p { max-width: 30rem; }
+      .ingredients { margin-top: 48px; padding: 24px; border-radius: 24px; background: #f1dfc5; }
+      .sticky-action {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 3;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: #0c5466;
+      }
+      .sticky-action a {
+        display: grid;
+        place-items: center;
+        min-height: 48px;
+        border-radius: 999px;
+        background: #e7ffc8;
+        color: #76428c;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#">BEOK</a>
+      <button type="button" aria-label="Cambiar idioma">ES</button>
+      <button type="button" aria-label="Cambiar tema">☾</button>
+    </header>
+    <main>
+      <span class="approval">Maqueta · requiere aprobación</span>
+      <h1>Una rutina más ligera, natural y BEOK.</h1>
+      <p>Este estado representa la vista después del hero: cabecera compacta de una fila, sin cambio de contenido ni de posición.</p>
+      <section class="ingredients">
+        <strong>Almendra · coco · cera · fécula · bicarbonato</strong>
+        <p>La barra inferior se oculta al entrar a compra/contacto o al footer y nunca cubre el contenido.</p>
+      </section>
+    </main>
+    <div class="sticky-action">
+      <a href="#">Comprar por WhatsApp</a>
+    </div>
+  </body>
+</html>
