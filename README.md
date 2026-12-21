@@ -7,8 +7,7 @@ upload to Cloudflare static asset hosting.
 ## Tech stack and project map
 
 - HTML template, CSS, and vanilla JavaScript; no frontend framework or backend.
-- Self-hosted GSAP 3.13.0 and ScrollTrigger for animation; Cloudflare Web
-  Analytics for site analytics.
+- Native browser scroll reveals; Cloudflare Web Analytics for site analytics.
 - Node.js built-in modules for building, local live reload, tests, and ZIP
   packaging; Python and Pillow are optional image-processing tools.
 - `src/index.template.html` is the page template; `locales/` contains
@@ -123,7 +122,7 @@ background hex, and required ratio (4.5 for normal text or 3 for large text and 
 
 To regenerate responsive WebP variants during development, run
 `python tools/generate-image-variants.py` (requires Pillow; no browser/runtime dependency).
-The script uses Lanczos resizing and WebP quality 82 (75 for legacy layer variants).
+The script uses Lanczos resizing and WebP quality 82.
 The owner-supplied
 `assets/img/presentacion.jpg` is converted to the existing
 `assets/img/beok-jar-box.webp` path and its responsive variants.

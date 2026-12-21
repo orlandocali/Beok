@@ -1114,12 +1114,15 @@ footer a {
   }
 }
 
-/* Hidden start state for animated elements; GSAP takes over with inline styles.
-   main.js removes the "js" class if GSAP fails, so content never stays hidden. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js .rv {
+  .rv {
+    transition: opacity .65s cubic-bezier(.25, .46, .45, .94),
+      transform .65s cubic-bezier(.25, .46, .45, .94);
+  }
+  .rv.reveal-pending {
     opacity: 0;
     visibility: hidden;
+    transform: translateY(24px);
   }
 }
 

@@ -43,9 +43,12 @@ test("local server rebuilds and reloads after a source edit", { timeout: 30000 }
     assert.match(html, /<picture class="hero-picture">/);
     assert.match(html, /hero-mobile-640\.webp 640w/);
     assert.doesNotMatch(html, /exploded-layer|hero\.titleFirst|scene\.label/);
+    assert.doesNotMatch(html, /gsap|ScrollTrigger/i);
     assert.equal((await fetch(`${base}/assets/img/main.png`)).status, 404);
     assert.equal((await fetch(`${base}/assets/img/main_mobile.png`)).status, 404);
     assert.equal((await fetch(`${base}/assets/img/hero-mobile-640.webp`)).status, 200);
+    assert.equal((await fetch(`${base}/assets/js/vendor/gsap.min.js`)).status, 404);
+    assert.equal((await fetch(`${base}/assets/img/layers/lid.webp`)).status, 404);
     const css = await fetch(`${base}/assets/css/styles.css`);
     assert.match(css.headers.get("content-type"), /^text\/css/);
     assert.equal((await fetch(`${base}/missing`)).status, 404);

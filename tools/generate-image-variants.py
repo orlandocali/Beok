@@ -11,14 +11,6 @@ VARIANTS = {
     "assets/img/ingredient-cards/bicarbonato-card.webp": (320, 512, 528, 640),
     "assets/img/ingredient-cards/fecula-maiz-card.webp": (320, 512, 528, 640),
     "assets/img/presentacion.jpg": (420, 640),
-    "assets/img/layers/lid.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
-    "assets/img/layers/cream.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256),
-    "assets/img/layers/coconut.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
-    "assets/img/layers/almond.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
-    "assets/img/layers/cornstarch.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
-    "assets/img/layers/bicarbonate.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
-    "assets/img/layers/beeswax.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
-    "assets/img/layers/jar.webp": (64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384),
 }
 OUTPUT_NAMES = {
     "assets/img/presentacion.jpg": "assets/img/beok-jar-box.webp",
@@ -27,7 +19,7 @@ OUTPUT_NAMES = {
 for relative_path, widths in VARIANTS.items():
     source = ROOT / relative_path
     output_base = ROOT / OUTPUT_NAMES.get(relative_path, relative_path)
-    quality = 75 if "/layers/" in relative_path else QUALITY
+    quality = QUALITY
     with Image.open(source) as image:
         mode = "RGBA" if "A" in image.getbands() else "RGB"
         image = image.convert(mode)
