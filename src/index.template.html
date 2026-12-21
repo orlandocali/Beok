@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{t "meta.title"}}</title>
+    <meta
+      name="description"
+      content='{{t "meta.description"}}'
+
+    />
+    <meta name="robots" content="{{robots}}" />
+    <meta
+      id="theme-color-light"
+      name="theme-color"
+      content="#fefef5"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      id="theme-color-dark"
+      name="theme-color"
+      content="#071f26"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="canonical" href="{{canonical}}" />
+    {{hreflangAlternates}}
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="shortcut icon" href="/assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <meta property="og:url" content="{{canonical}}" />
+    {{structuredData}}
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "597f7af6bb9642b2a393780caef5abc3"}'></script><!-- End Cloudflare Web Analytics -->
+    <meta property="og:title" content='{{t "meta.socialTitle"}}' />
+    <meta
+      property="og:description"
+      content='{{t "meta.socialDescription"}}'
+
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content='{{t "meta.locale"}}' />
+    {{ogLocaleAlternates}}
+    <meta property="og:image" content="{{ogImage}}" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content='{{t "meta.imageAlt"}}' />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content='{{t "meta.socialTitle"}}' />
+    <meta
+      name="twitter:description"
+      content='{{t "meta.twitterDescription"}}'
+
+    />
+    <meta name="twitter:image" content="{{ogImage}}" />
+    <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        var r = document.documentElement, t;
+        try { t = localStorage.getItem("beok-theme"); } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        r.dataset.theme = t;
+        r.classList.add("js");
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/styles.css?v=2" />
+    <script defer src="/assets/js/main.js?v=3"></script>
+  </head>
+  <body>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#contenido">{{t "accessibility.skipLink"}}</a>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="al" viewBox="0 0 40 60">
+        <path d="M20 2C32 14 38 34 20 58 2 34 8 14 20 2z" />
+      </symbol>
+    </svg>
+
+    <header>
+      <a class="wm" href="{{home}}#top" aria-label='{{t "header.home"}}'
+        >BE<svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="50" fill="currentColor" />
+          <use
+            href="#al"
+            x="28"
+            y="18"
+            width="44"
+            height="64"
+            transform="rotate(40 50 50)"
+            fill="var(--bg)"
+          /></svg
+        >K</a
+      >
+      <nav aria-label='{{t "nav.label"}}'{{navChannels}}>
+        {{#amazon}}<a class="btn header-amazon" href="{{amazonUrl}}" target="_blank" rel="noopener noreferrer">{{t "nav.amazon"}}</a>{{/amazon}}
+        {{#whatsapp}}<a
+          class="btn header-whatsapp"
+          data-wa-link
+          href="{{whatsappUrl}}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label='{{t "nav.whatsappAria"}}'
+
+        >
+          WhatsApp
+        </a>{{/whatsapp}}
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label='{{t "theme.toggleAria"}}'
+          aria-pressed="false"
+
+         data-theme-light-label='{{t "theme.toggleLabel"}}' data-theme-dark-label='{{t "theme.toggleLightLabel"}}' data-theme-light-aria='{{t "theme.toggleAria"}}' data-theme-dark-aria='{{t "theme.toggleLightAria"}}'>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z"
+            />
+          </svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-6a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 16a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.22 4.22a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.42 1.42L4.22 5.64a1 1 0 0 1 0-1.42Zm11.31 11.31a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 0 1-1.42 1.42l-1.41-1.41a1 1 0 0 1 0-1.42ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM4.22 19.78a1 1 0 0 1 0-1.42l1.41-1.41a1 1 0 0 1 1.42 1.42l-1.41 1.41a1 1 0 0 1-1.42 0Zm11.31-11.31a1 1 0 0 1 0-1.42l1.41-1.41a1 1 0 1 1 1.42 1.42l-1.41 1.41a1 1 0 0 1-1.42 0Z"
+            />
+          </svg>
+          <span id="theme-toggle-label">{{t "theme.toggleLabel"}}</span>
+        </button>
+        <details class="language-menu">
+          <summary class="language-toggle" lang="{{switcherLabelLang}}" aria-label='{{t "language.toggleAria"}}'>{{localeCode}}</summary>
+          <div class="language-options">{{headerLanguageLinks}}</div>
+        </details>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="top">
+        <picture class="hero-picture">
+          <source media="(max-width: 699px)" srcset="{{heroMobileSrcset}}" sizes="100vw" />
+          <img src="{{heroDesktopSrc}}" srcset="{{heroDesktopSrcset}}" sizes="100vw"
+            width="{{heroWidth}}" height="{{heroHeight}}" fetchpriority="high" decoding="async"
+            alt='{{t "hero.imageAlt"}}' />
+        </picture>
+        <div class="hero-copy">
+          <h1>{{t "hero.title"}}</h1>
+          <p class="sub">{{t "hero.subtitle"}}</p>
+          <div class="cta"><a class="l" href="#ingredientes">{{t "hero.ingredientsLink"}}</a></div>
+        </div>
+      </section>
+
+      <section class="s product-strip" id="producto" data-reveal>
+        <figure class="buy-jar-box">
+          <img src="/assets/img/beok-jar-box.webp"
+            srcset="/assets/img/beok-jar-box-420.webp 420w, /assets/img/beok-jar-box-640.webp 640w"
+            sizes="(min-width: 421px) 420px, calc(100vw - 64px)" width="1024" height="1024"
+            alt='{{t "buy.imageAlt"}}' loading="lazy" decoding="async" />
+        </figure>
+        <div>
+          <h2>{{t "product.name"}}</h2>
+          <p class="lead">{{t "buy.description"}}</p>
+          <div class="cta">
+            {{#amazon}}<a class="btn" href="{{amazonUrl}}" target="_blank" rel="noopener noreferrer">{{t "nav.amazon"}}</a>{{/amazon}}
+            {{#whatsapp}}<a class="btn" data-wa-link href="{{whatsappUrl}}" target="_blank" rel="noopener noreferrer" aria-label='{{t "nav.whatsappAria"}}'>WhatsApp</a>{{/whatsapp}}
+          </div>
+        </div>
+      </section>
+
+      <section class="s story" id="historia" data-reveal>
+        <h2>{{t "story.title"}}</h2>
+        <p>{{t "story.p1"}}</p>
+        <p>{{t "story.p2"}}</p>
+        <blockquote>{{t "story.quote"}}</blockquote>
+        <img class="story-image" src="/assets/img/deportes.png" width="2400" height="1350"
+          alt='{{t "story.imageAlt"}}' loading="lazy" decoding="async" />
+      </section>
+
+      <div class="band" aria-hidden="true">
+        <div class="rot">
+          <div class="track">
+            <span>{{t "marquee.well"}}</span><span>·</span
+            ><span>{{t "marquee.scent"}}</span><span>·</span
+            ><span>{{t "marquee.well"}}</span><span>·</span
+            ><span>{{t "marquee.scent"}}</span><span>·</span>
+            <span>{{t "marquee.well"}}</span><span>·</span
+            ><span>{{t "marquee.scent"}}</span><span>·</span
+            ><span>{{t "marquee.well"}}</span><span>·</span
+            ><span>{{t "marquee.scent"}}</span><span>·</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="slide s" id="ingredientes" data-reveal>
+        <h2 data-word-reveal>{{w "ingredients.title"}}</h2>
+        <p class="lead rv" style="--d: 0.1s">{{t "ingredients.lead"}}</p>
+        <div class="grid">
+          <div class="card rv ingredient-card" data-reveal>
+            <div class="ingredient-photo-frame"><img class="ingredient-card-image" src="/assets/img/ingredient-cards/almendra-card.webp" srcset="/assets/img/ingredient-cards/almendra-card-320.webp 320w, /assets/img/ingredient-cards/almendra-card-512.webp 512w, /assets/img/ingredient-cards/almendra-card-528.webp 528w, /assets/img/ingredient-cards/almendra-card-640.webp 640w, /assets/img/ingredient-cards/almendra-card.webp 800w" sizes="(min-width: 821px) 296px, (min-width: 541px) 258px, (min-width: 376px) 263px, 233px" width="800" height="533" alt="" loading="lazy" decoding="async" /></div>
+            <svg class="ingredient-sketch" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M26 3c9 7 13 19 8 30-4 9-15 13-21 7-7-6-4-17 1-25C18 9 22 5 26 3Zm-4 8c-2 9 0 19 8 26M17 17c4 1 8 0 12-3M13 27c5-1 9-4 12-8" /></svg>
+            <b>{{t "ingredient.almond"}}</b>
+            <p class="benefit">{{t "ingredient.almondBenefit"}}</p>
+          </div>
+          <div class="card rv ingredient-card" style="--d: 0.15s" data-reveal>
+            <div class="ingredient-photo-frame"><img class="ingredient-card-image" src="/assets/img/ingredient-cards/coco-card.webp" srcset="/assets/img/ingredient-cards/coco-card-320.webp 320w, /assets/img/ingredient-cards/coco-card.webp 489w" sizes="(min-width: 821px) 296px, (min-width: 541px) 258px, (min-width: 376px) 263px, 233px" width="489" height="489" alt="" loading="lazy" decoding="async" /></div>
+            <svg class="ingredient-sketch" style="--icon-delay: 80ms" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M39 24A17 17 0 1 1 9 23c6 3 12 6 16 11 5 6 8 5 14-10ZM13 14c9 7 13 15 12 20M18 10c8 5 13 12 14 18M10 34c5-2 9-5 13-9" /></svg>
+            <b>{{t "ingredient.coconut"}}</b>
+            <p class="benefit">{{t "ingredient.coconutBenefit"}}</p>
+          </div>
+          <div class="card rv ingredient-card" style="--d: 0.3s" data-reveal>
+            <div class="ingredient-photo-frame"><img class="ingredient-card-image" src="/assets/img/ingredient-cards/cera-abeja-card.webp" srcset="/assets/img/ingredient-cards/cera-abeja-card-320.webp 320w, /assets/img/ingredient-cards/cera-abeja-card-512.webp 512w, /assets/img/ingredient-cards/cera-abeja-card-528.webp 528w, /assets/img/ingredient-cards/cera-abeja-card-640.webp 640w, /assets/img/ingredient-cards/cera-abeja-card.webp 800w" sizes="(min-width: 821px) 296px, (min-width: 541px) 258px, (min-width: 376px) 263px, 233px" width="800" height="800" alt="" loading="lazy" decoding="async" /></div>
+            <svg class="ingredient-sketch" style="--icon-delay: 160ms" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="m24 3 9 5v10l-9 5-9-5V8l9-5Zm-9 15 9 5 9-5v10l-9 5-9-5V18Zm0 10 9 5 9-5v10l-9 5-9-5V28Zm18-5-9 5M15 8l9 5 9-5" /></svg>
+            <b>{{t "ingredient.beeswax"}}</b>
+            <p class="benefit">{{t "ingredient.beeswaxBenefit"}}</p>
+          </div>
+          <div class="card rv ingredient-card" style="--d: 0.15s" data-reveal>
+            <div class="ingredient-photo-frame"><img class="ingredient-card-image" src="/assets/img/ingredient-cards/bicarbonato-card.webp" srcset="/assets/img/ingredient-cards/bicarbonato-card-320.webp 320w, /assets/img/ingredient-cards/bicarbonato-card-512.webp 512w, /assets/img/ingredient-cards/bicarbonato-card-528.webp 528w, /assets/img/ingredient-cards/bicarbonato-card-640.webp 640w, /assets/img/ingredient-cards/bicarbonato-card.webp 800w" sizes="(min-width: 821px) 489px, (min-width: 541px) 258px, (min-width: 376px) 263px, 233px" width="800" height="534" alt="" loading="lazy" decoding="async" /></div>
+            <svg class="ingredient-sketch" style="--icon-delay: 240ms" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="m9 17 15-8 15 8-15 8-15-8Zm0 0v18l15 8 15-8V17M24 25v18M4 39c5-7 9-9 14-8M44 39c-5-7-9-9-14-8" /></svg>
+            <b>{{t "ingredient.bakingSoda"}}</b>
+            <p class="benefit">{{t "ingredient.bakingSodaBenefit"}}</p>
+          </div>
+
+          <div class="card rv ingredient-card" style="--d: 0.3s" data-reveal>
+            <div class="ingredient-photo-frame"><img class="ingredient-card-image" src="/assets/img/ingredient-cards/fecula-maiz-card.webp" srcset="/assets/img/ingredient-cards/fecula-maiz-card-320.webp 320w, /assets/img/ingredient-cards/fecula-maiz-card-512.webp 512w, /assets/img/ingredient-cards/fecula-maiz-card-528.webp 528w, /assets/img/ingredient-cards/fecula-maiz-card-640.webp 640w, /assets/img/ingredient-cards/fecula-maiz-card.webp 800w" sizes="(min-width: 821px) 489px, (min-width: 541px) 604px, (min-width: 376px) 263px, 233px" width="800" height="687" alt="" loading="lazy" decoding="async" /></div>
+            <svg class="ingredient-sketch" style="--icon-delay: 320ms" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M16 6c10 8 13 20 8 35-7-5-10-13-8-35Zm8 2c7 10 8 21 3 31M13 7c-5 4-8 10-8 16 3-2 7-3 11-1M34 7c4 7 6 15 4 23-3-6-7-10-12-12" /></svg>
+            <b>{{t "ingredient.cornstarch"}}</b>
+            <p class="benefit">{{t "ingredient.cornstarchBenefit"}}</p>
+          </div>
+        </div>
+        <p class="inci"><strong>{{t "ingredients.inciLabel"}}</strong>: {{t "ingredients.inci"}}</p>
+      </section>
+        <div class="how-to-use-group" id="uso-group">
+          <div class="how-to-use rv" id="uso" data-reveal>
+            <div>
+              <h2>{{t "use.title"}}</h2>
+              <ol>
+                <li>{{t "use.step1"}}</li>
+                <li>{{t "use.step2"}}</li>
+                <li>{{t "use.step3"}}</li>
+              </ol>
+            </div>
+          </div>
+          <div class="how-to-use how-to-use--precautions rv" id="precauciones" data-reveal>
+            <div>
+              <h2>{{t "precautions.title"}}</h2>
+              <ul>
+                <li>{{t "precautions.item1"}}</li>
+                <li>{{t "precautions.item2"}}</li>
+                <li>{{t "precautions.item3"}}</li>
+                <li>{{t "precautions.item4"}}</li>
+                <li>{{t "precautions.item5"}}</li>
+                <li>{{t "precautions.item6"}}</li>
+                <li>{{t "precautions.item7"}}</li>
+                <li>{{t "precautions.item8"}}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      <div class="band band-ingredients" aria-hidden="true">
+        <div class="rot">
+          <div class="track">
+            <span>{{t "ingredient.almond"}}</span><span>·</span>
+            <span>{{t "ingredient.coconut"}}</span><span>·</span>
+            <span>{{t "ingredient.beeswax"}}</span><span>·</span>
+            <span>{{t "ingredient.cornstarch"}}</span><span>·</span>
+            <span>{{t "ingredient.bakingSoda"}}</span><span>·</span>
+            <span>{{t "ingredient.almond"}}</span><span>·</span>
+            <span>{{t "ingredient.coconut"}}</span><span>·</span>
+            <span>{{t "ingredient.beeswax"}}</span><span>·</span>
+            <span>{{t "ingredient.cornstarch"}}</span><span>·</span>
+            <span>{{t "ingredient.bakingSoda"}}</span><span>·</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="slide s" id="sobre" data-reveal>
+        <div class="about-layout rv">
+          <div class="about-intro">
+            <h2 class="rv">{{t "about.title"}}</h2>
+            <p class="lead rv">{{t "about.text"}}</p>
+          </div>
+          <dl class="about-facts">
+            <div><dt>{{t "about.fact.size.label"}}</dt><dd>{{t "about.fact.size.value"}}</dd></div>
+            <div><dt>{{t "about.fact.texture.label"}}</dt><dd>{{t "about.fact.texture.value"}}</dd></div>
+            <div><dt>{{t "about.fact.made.label"}}</dt><dd>{{t "about.fact.made.value"}}</dd></div>
+            <div><dt>{{t "about.fact.use.label"}}</dt><dd>{{t "about.fact.use.value"}}</dd></div>
+            <div><dt>{{t "about.fact.area.label"}}</dt><dd>{{t "about.fact.area.value"}}</dd></div>
+            <div><dt>{{t "about.fact.origin.label"}}</dt><dd>{{t "about.fact.origin.value"}}</dd></div>
+          </dl>
+          <div class="about-grid">
+            <div class="about-card about-benefits">
+              <h3>{{t "about.benefitsTitle"}}</h3>
+              <ul>
+                <li>{{t "about.benefit1"}}</li>
+                <li>{{t "about.benefit2"}}</li>
+                <li>{{t "about.benefit3"}}</li>
+                <li>{{t "about.benefit4"}}</li>
+              </ul>
+            </div>
+            <div class="about-card about-ideal">
+              <h3>{{t "about.idealTitle"}}</h3>
+              <ul>
+                <li>{{t "about.ideal1"}}</li>
+                <li>{{t "about.ideal2"}}</li>
+                <li>{{t "about.ideal3"}}</li>
+                <li>{{t "about.ideal4"}}</li>
+                <li>{{t "about.ideal5"}}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide big" id="comunidad" data-reveal>
+        <svg class="organic-divider" style="--divider: var(--coconut-cream)" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C210 4 350 82 570 42s380 48 570 10 230 0 300 8v30H0Z" /></svg>
+        <div class="community-layout">
+          <div class="community-copy">
+            <h2><span data-word-reveal>{{w "community.title"}}</span>
+            </h2>
+            <p class="rv" style="--d: 0.9s">{{t "community.description"}}</p>
+            <div class="social-icons">
+          <div>
+            <a
+              href="https://www.instagram.com/beoknatura/"
+              aria-label='{{t "community.instagram"}}'
+
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="instagram-icon"
+                data-name="Capa 2"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 59.16 59.1"
+                width="60"
+                height="60"
+              >
+                <path
+                  d="M59.15,42.58c0,9.32-7.43,16.55-16.65,16.52l-26.73-.07c-8.61-.02-15.7-7.34-15.72-15.91L.02,16.35C0,7.5,7.06,0,16,0l27.37.02c8.87,0,15.77,7.6,15.77,16.32v26.23ZM53.91,42.36v-25.78c0-6.31-4.82-11.38-11.2-11.38h-26.27c-6.39,0-11.19,5.06-11.19,11.38v25.85c0,6.47,4.94,11.41,11.41,11.41l26.05-.02c6.39,0,11.2-5.04,11.2-11.46Z"
+                />
+                <g>
+                  <path
+                    d="M44.8,29.51c0,8.41-6.82,15.23-15.23,15.23s-15.23-6.82-15.23-15.23,6.82-15.23,15.23-15.23,15.23,6.82,15.23,15.23ZM39.55,29.51c0-5.51-4.47-9.97-9.97-9.97s-9.97,4.47-9.97,9.97,4.47,9.97,9.97,9.97,9.97-4.47,9.97-9.97Z"
+                  />
+                  <circle cx="45.45" cy="13.67" r="3.83" />
+                </g>
+              </svg>
+            </a>
+          </div>
+          <div>
+            <a
+              href="https://www.facebook.com/profile.php?id=61593754904245"
+              aria-label='{{t "community.facebook"}}'
+
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                class="facebook-icon"
+                data-name="Capa 1"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 59.16 58.92"
+                width="60"
+                height="60"
+              >
+                <path
+                  d="M43.32,11.67c-2.93-.61-5.83-.83-8.76-.62-4.83.36-9.06,2.33-10.89,7.06-.76,1.97-1.17,4-1.19,6.13l-.05,5.33h-6.07s-.01,9.02-.01,9.02h6.09s0,19.69,0,19.69C11.44,55.55,2.92,46.67.62,35.6-1.53,25.26,2.01,14.67,9.66,7.71,23.32-4.7,44.64-1.68,54.46,13.57c9.85,15.3,3.66,36.07-13.4,43.26-2.42,1.02-5.08,1.8-7.9,2.09v-20.31s8.01-.01,8.01-.01l1.66-9-9.65-.02v-3.74c0-2.22.7-4.57,2.95-5.46.98-.39,2.02-.59,3.1-.58l4.09.05v-8.17Z"
+                />
+              </svg>
+            </a>
+          </div>
+            </div>
+          </div>
+          <figure class="community-photo rv">
+            <img
+              src="/assets/img/beok-woman-720.webp"
+              srcset="/assets/img/beok-woman-480.webp 480w, /assets/img/beok-woman-720.webp 720w, /assets/img/beok-woman-896.webp 896w"
+              sizes="(min-width: 821px) 38vw, (min-width: 541px) 70vw, calc(100vw - 40px)"
+              width="896"
+              height="1195"
+              alt='{{t "community.photoAlt"}}'
+
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="slide s" id="comprar">
+        <svg class="organic-divider" style="--divider: var(--scene-bg)" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24c220 52 330-30 540 16 210 46 350-38 550 4 160 34 250-2 350-14v60H0Z" /></svg>
+        <div class="buy">
+          <div class="buy-visuals rv">
+            <figure class="buy-jar-box">
+              <img
+                src="/assets/img/beok-jar-box.webp"
+                srcset="/assets/img/beok-jar-box-420.webp 420w, /assets/img/beok-jar-box-640.webp 640w"
+                sizes="(min-width: 421px) 420px, calc(100vw - 64px)"
+                width="1024"
+                height="1024"
+                alt='{{t "buy.imageAlt"}}'
+
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <div class="rv" style="--d: 0.15s">
+            <h2>BEOK</h2>
+            <p class="lead" style="margin-bottom: 0">{{t "buy.description"}}</p>
+            {{#buyLine}}<div class="price">{{buyLine}}</div>{{/buyLine}}
+            {{#buyPriceNote}}<p class="price-note">{{buyPriceNote}}</p>{{/buyPriceNote}}
+            <address class="contact-block" aria-label='{{t "contact.label"}}'>
+              <div>
+                <span class="contact-label">{{t "contact.emailLabel"}}</span>
+                <a href="{{emailUrl}}">{{email}}</a>
+              </div>
+              {{#whatsapp}}<div>
+                <span class="contact-label">{{t "contact.whatsappLabel"}}</span>
+                <a
+                  data-wa-link
+                  href="{{whatsappUrl}}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{{phoneDisplay}}</span>
+                </a>
+              </div>{{/whatsapp}}
+              <p class="contact-hours">{{t "contact.hours"}}</p>
+              <p class="contact-response">{{t "contact.response"}}</p>
+            </address>
+          </div>
+        </div>
+        <div class="faq rv" id="preguntas" data-reveal>
+          <h3>{{t "faq.title"}}</h3>
+          <details>
+            <summary>{{t "faq.ingredients.question"}}</summary>
+            <p>{{t "faq.ingredients.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.application.question"}}</summary>
+            <p>{{t "faq.application.intro"}}</p>
+            <ol>
+              <li>{{t "faq.application.step1"}}</li>
+              <li>{{t "faq.application.step2"}}</li>
+              <li>{{t "faq.application.step3"}}</li>
+            </ol>
+          </details>
+          <details>
+            <summary>{{t "faq.gender.question"}}</summary>
+            <p>{{t "faq.gender.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.children.question"}}</summary>
+            <p>{{t "faq.children.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.quantity.question"}}</summary>
+            <p>{{t "faq.quantity.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.sweating.question"}}</summary>
+            <p>{{t "faq.sweating.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.daily.question"}}</summary>
+            <p>{{t "faq.daily.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.aluminum.question"}}</summary>
+            <p>{{t "faq.aluminum.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.irritation.question"}}</summary>
+            <p>{{t "faq.irritation.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.sensitive.question"}}</summary>
+            <p>{{t "faq.sensitive.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.difference.question"}}</summary>
+            <p>{{t "faq.difference.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.size.question"}}</summary>
+            <p>{{t "faq.size.answer"}}</p>
+          </details>
+          <details>
+            <summary>{{t "faq.storage.question"}}</summary>
+            <p>{{t "faq.storage.answer"}}</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <div class="mobile-action">
+      <a
+        href="{{mobileActionUrl}}"
+        {{mobileActionExternal}}
+        aria-label="{{mobileActionAria}}"
+      >{{mobileActionLabel}}</a>
+    </div>
+    <footer>
+      <a
+        class="wm"
+        href="{{home}}#top"
+        style="font-size: 22px"
+        aria-label='{{t "footer.home"}}'
+
+        >BE<svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="50" fill="currentColor" />
+          <use
+            href="#al"
+            x="28"
+            y="18"
+            width="44"
+            height="64"
+            transform="rotate(40 50 50)"
+            fill="var(--bg)"
+          /></svg
+        >K</a
+      ><span>{{t "footer.tagline"}}</span>
+      <nav class="footer-languages" aria-label='{{t "language.footerAria"}}'>{{footerLanguageLinks}}</nav>
+      <a class="footer-email" href="{{emailUrl}}">{{email}}</a>
+      <span>{{t "footer.copyright"}}</span>
+    </footer>  </body>
+</html>

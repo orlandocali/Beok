@@ -1,0 +1,1854 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-21T22:12:18.902Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/147.0.0.0 Safari/537.36",
+  "build": "C:\\Users\\orlan\\Documents\\Code\\Github\\Beok\\Beok\\dist",
+  "url": "/pt/?qa=final",
+  "runs": 5,
+  "scrollMethod": {
+    "headed": false,
+    "fixedHeightPx": 0,
+    "gestureCount": 12,
+    "gestureDistancePx": 640,
+    "cpuThrottle": 4
+  },
+  "median": {
+    "lcpMs": 1752,
+    "lcpElement": "img",
+    "cls": 0,
+    "longTaskMs": 759,
+    "transfer": {
+      "js": 54539,
+      "html": 7423,
+      "css": 5094,
+      "fonts": 107083,
+      "images": 287262,
+      "other": 0,
+      "total": 461401
+    },
+    "mainThread": {
+      "scriptingMs": 667.946,
+      "styleMs": 307.18,
+      "layoutMs": 12.257,
+      "paintMs": 139.539,
+      "compositeMs": 0
+    },
+    "scroll": {
+      "rafP50Ms": 6.9,
+      "rafP95Ms": 7.1,
+      "framesOver16_7": 0.237,
+      "framesOver33": 0,
+      "durationMs": 12796.3,
+      "frames": 833,
+      "presentedFrames": 829,
+      "droppedFrames": 128,
+      "droppedShare": 13.46
+    }
+  },
+  "stdDev": {
+    "lcpMs": 9.26067,
+    "cls": 0,
+    "longTaskMs": 199.060192,
+    "transfer.js": 60,
+    "transfer.html": 0,
+    "transfer.css": 0,
+    "transfer.fonts": 0,
+    "transfer.images": 0,
+    "transfer.total": 60,
+    "mainThread.scriptingMs": 29.841333,
+    "mainThread.styleMs": 13.677412,
+    "mainThread.layoutMs": 1.927087,
+    "mainThread.paintMs": 7.164406,
+    "mainThread.compositeMs": 0,
+    "scroll.rafP50Ms": 0,
+    "scroll.rafP95Ms": 0,
+    "scroll.framesOver16_7": 0.185405,
+    "scroll.framesOver33": 0.1992,
+    "scroll.durationMs": 245.753953,
+    "scroll.frames": 14.218298,
+    "scroll.presentedFrames": 26.773121,
+    "scroll.droppedFrames": 16.904437,
+    "scroll.droppedShare": 1.254328
+  },
+  "rawRuns": [
+    {
+      "run": 1,
+      "lcpMs": 1752,
+      "lcpElement": "img",
+      "cls": 0,
+      "longTaskMs": 734,
+      "transfer": {
+        "js": 54689,
+        "html": 7423,
+        "css": 5094,
+        "fonts": 107083,
+        "images": 287262,
+        "other": 0,
+        "total": 461551
+      },
+      "mainThread": {
+        "scriptingMs": 711.282,
+        "styleMs": 325.338,
+        "layoutMs": 12.257,
+        "paintMs": 150.503,
+        "compositeMs": 0
+      },
+      "traceCompositeMs": 53.19,
+      "traceSummary": {
+        "BeginFrame": {
+          "count": 1354,
+          "durationMs": 0
+        },
+        "ExternalBeginFrameSource::OnBeginFrame": {
+          "count": 2638,
+          "durationMs": 142.461
+        },
+        "SendBeginFrameDecision": {
+          "count": 1319,
+          "durationMs": 2.008
+        },
+        "Scheduler::BeginFrame": {
+          "count": 1319,
+          "durationMs": 68.911
+        },
+        "ProxyImpl::SetNeedsCommitOnImplThread": {
+          "count": 2367,
+          "durationMs": 5.011
+        },
+        "PrePaint": {
+          "count": 1457,
+          "durationMs": 276.562
+        },
+        "LayerTreeHost::WaitForCommitCompletion": {
+          "count": 1283,
+          "durationMs": 26.376
+        },
+        "TileManager::PrepareToDraw": {
+          "count": 1318,
+          "durationMs": 16.288
+        },
+        "TileTaskManagerImpl::CheckForCompletedTasks": {
+          "count": 2370,
+          "durationMs": 5.29
+        },
+        "TileManager::CheckPendingGpuWorkAndIssueSignals": {
+          "count": 2459,
+          "durationMs": 29.259
+        },
+        "TileManager::IsReadyToDraw": {
+          "count": 1318,
+          "durationMs": 2.93
+        },
+        "TileManager::PrepareToDrawFinished": {
+          "count": 1318,
+          "durationMs": 0
+        },
+        "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 556,
+          "durationMs": 17.72
+        },
+        "SchedulerStateMachine::SetNeedsPrepareTiles": {
+          "count": 869,
+          "durationMs": 0.4
+        },
+        "LayerTreeImpl::UpdateTiles": {
+          "count": 1464,
+          "durationMs": 12.781
+        },
+        "DrawFrame": {
+          "count": 763,
+          "durationMs": 0
+        },
+        "ProxyImpl::ScheduledActionPrepareTiles": {
+          "count": 249,
+          "durationMs": 9.002
+        },
+        "TileManager::PrepareTiles": {
+          "count": 869,
+          "durationMs": 33.906
+        },
+        "TileManager::AssignGpuMemoryToTiles": {
+          "count": 869,
+          "durationMs": 9.832
+        },
+        "RasterSource::PerformSolidColorAnalysis": {
+          "count": 265,
+          "durationMs": 1.133
+        },
+        "TileManager::ScheduleTasks": {
+          "count": 869,
+          "durationMs": 17.392
+        },
+        "auto cc::(anonymous namespace)::InsertNodeForTask(TaskGraph *, TileTask *, uint16_t, uint16_t, size_t, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 2881,
+          "durationMs": 1.886
+        },
+        "Surface::CommitFrame": {
+          "count": 763,
+          "durationMs": 15.431
+        },
+        "TileTaskManagerImpl::ScheduleTasks": {
+          "count": 869,
+          "durationMs": 3.788
+        },
+        "DidPrepareTiles": {
+          "count": 869,
+          "durationMs": 0
+        },
+        "DisplayScheduler::BeginFrame": {
+          "count": 1003,
+          "durationMs": 16.658
+        },
+        "DisplayScheduler::ScheduleBeginFrameDeadline": {
+          "count": 3326,
+          "durationMs": 14.923
+        },
+        "Waiting for next BeginFrame": {
+          "count": 890,
+          "durationMs": 0
+        },
+        "RasterizerTaskImpl::RunOnWorkerThread": {
+          "count": 255,
+          "durationMs": 15.914
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForActivation": {
+          "count": 863,
+          "durationMs": 2.67
+        },
+        "RasterTask": {
+          "count": 255,
+          "durationMs": 14.815
+        },
+        "GpuRasterBuffer::Playback": {
+          "count": 255,
+          "durationMs": 13.932
+        },
+        "DisplayScheduler::OnBeginFrameDeadline": {
+          "count": 931,
+          "durationMs": 171.17
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForDraw": {
+          "count": 863,
+          "durationMs": 1.737
+        },
+        "TileManager::CheckForCompletedTasksAndIssueSignals": {
+          "count": 1045,
+          "durationMs": 26.366
+        },
+        "DirectRenderer::DrawFrame": {
+          "count": 762,
+          "durationMs": 109.305
+        },
+        "SkiaOutputSurfaceImplOnGpu::FinishPaintRenderPass": {
+          "count": 1578,
+          "durationMs": 252.701
+        },
+        "DidFinishRunningAllTilesTask::RunOnWorkerThread": {
+          "count": 865,
+          "durationMs": 0.767
+        },
+        "TileManager::DidFinishRunningAllTileTasks": {
+          "count": 863,
+          "durationMs": 0.808
+        },
+        "Paint": {
+          "count": 305,
+          "durationMs": 150.503
+        },
+        "ProxyImpl::ReadyToCommit": {
+          "count": 1851,
+          "durationMs": 84.447
+        },
+        "Scheduler::NotifyReadyToCommit": {
+          "count": 617,
+          "durationMs": 2.621
+        },
+        "ProxyImpl::Commit": {
+          "count": 1851,
+          "durationMs": 20.269
+        },
+        "LayerTreeHostImpl::BeginCommit": {
+          "count": 617,
+          "durationMs": 4.351
+        },
+        "LayerTreeHostImpl::FinishCommit": {
+          "count": 617,
+          "durationMs": 13.139
+        },
+        "LayerTreeHostImpl::CommitComplete": {
+          "count": 1851,
+          "durationMs": 56.601
+        },
+        "LayerTreeHostImpl::NotifyTileStateChanged": {
+          "count": 509,
+          "durationMs": 0.36
+        },
+        "TileManager::IsReadyToActivate": {
+          "count": 620,
+          "durationMs": 1.381
+        },
+        "TileManager::AssignGpuMemory tile violates memory policy": {
+          "count": 567,
+          "durationMs": 0
+        },
+        "TileBasedLayerImpl::AppendQuads checkerboard": {
+          "count": 1,
+          "durationMs": 0
+        },
+        "SendBeginMainFrameToCommit": {
+          "count": 2576,
+          "durationMs": 0
+        },
+        "Commit": {
+          "count": 1250,
+          "durationMs": 0
+        },
+        "EndCommitToActivation": {
+          "count": 1250,
+          "durationMs": 0
+        },
+        "RendererMainFinishedToCommit": {
+          "count": 6,
+          "durationMs": 0
+        }
+      },
+      "scroll": {
+        "durationMs": 13201.8,
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7.1,
+        "framesOver16_7": 0.623,
+        "framesOver33": 0.498,
+        "frames": 803,
+        "scrollPixels": 5280,
+        "pageHeight": 11695,
+        "gestureCount": 12,
+        "gestureDistance": 640,
+        "presentedFrames": 763,
+        "droppedFrames": 95,
+        "droppedShare": 11.072,
+        "frameMethod": "cc/viz trace",
+        "frameEvents": {
+          "BeginFrame": 1354,
+          "DrawFrame": 763,
+          "FramePresented": 0,
+          "DroppedFrame": 95,
+          "DisplayItemList": 0
+        }
+      },
+      "layers": {
+        "count": 11,
+        "estimatedBytes": 22195856,
+        "items": [
+          {
+            "id": "12",
+            "name": "layer-12",
+            "width": 0,
+            "height": 0,
+            "estimatedBytes": 0,
+            "compositingReasons": []
+          },
+          {
+            "id": "13",
+            "name": "#document",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "14",
+            "name": "#document",
+            "width": 390,
+            "height": 11695,
+            "estimatedBytes": 18244200,
+            "compositingReasons": []
+          },
+          {
+            "id": "15",
+            "name": "div.track",
+            "width": 3885,
+            "height": 38,
+            "estimatedBytes": 590520,
+            "compositingReasons": []
+          },
+          {
+            "id": "16",
+            "name": "header",
+            "width": 390,
+            "height": 64,
+            "estimatedBytes": 99840,
+            "compositingReasons": []
+          },
+          {
+            "id": "22",
+            "name": "footer",
+            "width": 390,
+            "height": 319,
+            "estimatedBytes": 497640,
+            "compositingReasons": []
+          },
+          {
+            "id": "18",
+            "name": "div.scroll-progress",
+            "width": 390,
+            "height": 3,
+            "estimatedBytes": 4680,
+            "compositingReasons": []
+          },
+          {
+            "id": "19",
+            "name": "div.mobile-action.passed",
+            "width": 390,
+            "height": 68,
+            "estimatedBytes": 106080,
+            "compositingReasons": []
+          },
+          {
+            "id": "9",
+            "name": "layer-9",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "10",
+            "name": "layer-10",
+            "width": 386,
+            "height": 4,
+            "estimatedBytes": 6176,
+            "compositingReasons": []
+          },
+          {
+            "id": "11",
+            "name": "layer-11",
+            "width": 4,
+            "height": 840,
+            "estimatedBytes": 13440,
+            "compositingReasons": []
+          }
+        ]
+      }
+    },
+    {
+      "run": 2,
+      "lcpMs": 1752,
+      "lcpElement": "img",
+      "cls": 0,
+      "longTaskMs": 476,
+      "transfer": {
+        "js": 54539,
+        "html": 7423,
+        "css": 5094,
+        "fonts": 107083,
+        "images": 287262,
+        "other": 0,
+        "total": 461401
+      },
+      "mainThread": {
+        "scriptingMs": 667.946,
+        "styleMs": 307.18,
+        "layoutMs": 11.29,
+        "paintMs": 134.275,
+        "compositeMs": 0
+      },
+      "traceCompositeMs": 53.316,
+      "traceSummary": {
+        "BeginFrame": {
+          "count": 1312,
+          "durationMs": 0
+        },
+        "ExternalBeginFrameSource::OnBeginFrame": {
+          "count": 2624,
+          "durationMs": 140.417
+        },
+        "SendBeginFrameDecision": {
+          "count": 1312,
+          "durationMs": 1.877
+        },
+        "Scheduler::BeginFrame": {
+          "count": 1312,
+          "durationMs": 69.008
+        },
+        "ProxyImpl::SetNeedsCommitOnImplThread": {
+          "count": 2378,
+          "durationMs": 4.983
+        },
+        "PrePaint": {
+          "count": 1459,
+          "durationMs": 264.023
+        },
+        "LayerTreeHost::WaitForCommitCompletion": {
+          "count": 1282,
+          "durationMs": 26.62
+        },
+        "TileManager::PrepareToDraw": {
+          "count": 1312,
+          "durationMs": 16.247
+        },
+        "TileTaskManagerImpl::CheckForCompletedTasks": {
+          "count": 2359,
+          "durationMs": 5.407
+        },
+        "TileManager::CheckPendingGpuWorkAndIssueSignals": {
+          "count": 2479,
+          "durationMs": 28.857
+        },
+        "TileManager::IsReadyToDraw": {
+          "count": 1312,
+          "durationMs": 3.341
+        },
+        "TileManager::PrepareToDrawFinished": {
+          "count": 1312,
+          "durationMs": 0
+        },
+        "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 483,
+          "durationMs": 14.749
+        },
+        "SchedulerStateMachine::SetNeedsPrepareTiles": {
+          "count": 865,
+          "durationMs": 0.392
+        },
+        "LayerTreeImpl::UpdateTiles": {
+          "count": 1464,
+          "durationMs": 12.187
+        },
+        "DrawFrame": {
+          "count": 829,
+          "durationMs": 0
+        },
+        "ProxyImpl::ScheduledActionPrepareTiles": {
+          "count": 239,
+          "durationMs": 8.715
+        },
+        "TileManager::PrepareTiles": {
+          "count": 865,
+          "durationMs": 33.866
+        },
+        "TileManager::AssignGpuMemoryToTiles": {
+          "count": 865,
+          "durationMs": 10.333
+        },
+        "TileManager::ScheduleTasks": {
+          "count": 865,
+          "durationMs": 17.129
+        },
+        "auto cc::(anonymous namespace)::InsertNodeForTask(TaskGraph *, TileTask *, uint16_t, uint16_t, size_t, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 2985,
+          "durationMs": 1.887
+        },
+        "DidFinishRunningAllTilesTask::RunOnWorkerThread": {
+          "count": 864,
+          "durationMs": 0.715
+        },
+        "TileTaskManagerImpl::ScheduleTasks": {
+          "count": 865,
+          "durationMs": 3.67
+        },
+        "DidPrepareTiles": {
+          "count": 865,
+          "durationMs": 0
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForActivation": {
+          "count": 859,
+          "durationMs": 2.719
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForDraw": {
+          "count": 859,
+          "durationMs": 1.619
+        },
+        "TileManager::DidFinishRunningAllTileTasks": {
+          "count": 859,
+          "durationMs": 0.895
+        },
+        "TileManager::CheckForCompletedTasksAndIssueSignals": {
+          "count": 1041,
+          "durationMs": 24.613
+        },
+        "Surface::CommitFrame": {
+          "count": 829,
+          "durationMs": 16.541
+        },
+        "DisplayScheduler::BeginFrame": {
+          "count": 1047,
+          "durationMs": 16.332
+        },
+        "DisplayScheduler::ScheduleBeginFrameDeadline": {
+          "count": 3622,
+          "durationMs": 15.498
+        },
+        "Waiting for next BeginFrame": {
+          "count": 894,
+          "durationMs": 0
+        },
+        "DisplayScheduler::OnBeginFrameDeadline": {
+          "count": 982,
+          "durationMs": 138.8
+        },
+        "DirectRenderer::DrawFrame": {
+          "count": 764,
+          "durationMs": 77.664
+        },
+        "SkiaOutputSurfaceImplOnGpu::FinishPaintRenderPass": {
+          "count": 832,
+          "durationMs": 108.668
+        },
+        "Paint": {
+          "count": 310,
+          "durationMs": 134.275
+        },
+        "ProxyImpl::ReadyToCommit": {
+          "count": 1863,
+          "durationMs": 83.93
+        },
+        "Scheduler::NotifyReadyToCommit": {
+          "count": 621,
+          "durationMs": 2.672
+        },
+        "ProxyImpl::Commit": {
+          "count": 1863,
+          "durationMs": 19.753
+        },
+        "LayerTreeHostImpl::BeginCommit": {
+          "count": 621,
+          "durationMs": 4.033
+        },
+        "LayerTreeHostImpl::FinishCommit": {
+          "count": 621,
+          "durationMs": 12.989
+        },
+        "LayerTreeHostImpl::CommitComplete": {
+          "count": 1863,
+          "durationMs": 56.486
+        },
+        "TileManager::IsReadyToActivate": {
+          "count": 626,
+          "durationMs": 1.375
+        },
+        "LayerTreeHostImpl::NotifyTileStateChanged": {
+          "count": 741,
+          "durationMs": 0.453
+        },
+        "RasterSource::PerformSolidColorAnalysis": {
+          "count": 378,
+          "durationMs": 1.312
+        },
+        "RasterizerTaskImpl::RunOnWorkerThread": {
+          "count": 377,
+          "durationMs": 17.046
+        },
+        "RasterTask": {
+          "count": 377,
+          "durationMs": 15.822
+        },
+        "GpuRasterBuffer::Playback": {
+          "count": 377,
+          "durationMs": 14.746
+        },
+        "TileManager::AssignGpuMemory tile violates memory policy": {
+          "count": 612,
+          "durationMs": 0
+        },
+        "SendBeginMainFrameToCommit": {
+          "count": 2576,
+          "durationMs": 0
+        },
+        "Commit": {
+          "count": 1258,
+          "durationMs": 0
+        },
+        "EndCommitToActivation": {
+          "count": 1258,
+          "durationMs": 0
+        },
+        "RendererMainFinishedToCommit": {
+          "count": 4,
+          "durationMs": 0
+        }
+      },
+      "scroll": {
+        "durationMs": 12796.3,
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7.1,
+        "framesOver16_7": 0.119,
+        "framesOver33": 0,
+        "frames": 840,
+        "scrollPixels": 5576,
+        "pageHeight": 11695,
+        "gestureCount": 12,
+        "gestureDistance": 640,
+        "presentedFrames": 829,
+        "droppedFrames": 126,
+        "droppedShare": 13.194,
+        "frameMethod": "cc/viz trace",
+        "frameEvents": {
+          "BeginFrame": 1312,
+          "DrawFrame": 829,
+          "FramePresented": 0,
+          "DroppedFrame": 126,
+          "DisplayItemList": 0
+        }
+      },
+      "layers": {
+        "count": 11,
+        "estimatedBytes": 22195856,
+        "items": [
+          {
+            "id": "35",
+            "name": "layer-35",
+            "width": 0,
+            "height": 0,
+            "estimatedBytes": 0,
+            "compositingReasons": []
+          },
+          {
+            "id": "36",
+            "name": "#document",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "37",
+            "name": "#document",
+            "width": 390,
+            "height": 11695,
+            "estimatedBytes": 18244200,
+            "compositingReasons": []
+          },
+          {
+            "id": "38",
+            "name": "div.track",
+            "width": 3885,
+            "height": 38,
+            "estimatedBytes": 590520,
+            "compositingReasons": []
+          },
+          {
+            "id": "39",
+            "name": "header",
+            "width": 390,
+            "height": 64,
+            "estimatedBytes": 99840,
+            "compositingReasons": []
+          },
+          {
+            "id": "45",
+            "name": "footer",
+            "width": 390,
+            "height": 319,
+            "estimatedBytes": 497640,
+            "compositingReasons": []
+          },
+          {
+            "id": "41",
+            "name": "div.scroll-progress",
+            "width": 390,
+            "height": 3,
+            "estimatedBytes": 4680,
+            "compositingReasons": []
+          },
+          {
+            "id": "42",
+            "name": "div.mobile-action.passed",
+            "width": 390,
+            "height": 68,
+            "estimatedBytes": 106080,
+            "compositingReasons": []
+          },
+          {
+            "id": "32",
+            "name": "layer-32",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "33",
+            "name": "layer-33",
+            "width": 386,
+            "height": 4,
+            "estimatedBytes": 6176,
+            "compositingReasons": []
+          },
+          {
+            "id": "34",
+            "name": "layer-34",
+            "width": 4,
+            "height": 840,
+            "estimatedBytes": 13440,
+            "compositingReasons": []
+          }
+        ]
+      }
+    },
+    {
+      "run": 3,
+      "lcpMs": 1732,
+      "lcpElement": "img",
+      "cls": 0,
+      "longTaskMs": 759,
+      "transfer": {
+        "js": 54539,
+        "html": 7423,
+        "css": 5094,
+        "fonts": 107083,
+        "images": 287262,
+        "other": 0,
+        "total": 461401
+      },
+      "mainThread": {
+        "scriptingMs": 628.391,
+        "styleMs": 289.012,
+        "layoutMs": 11.588,
+        "paintMs": 133.233,
+        "compositeMs": 0
+      },
+      "traceCompositeMs": 49.559,
+      "traceSummary": {
+        "LayerTreeHost::WaitForCommitCompletion": {
+          "count": 1283,
+          "durationMs": 26.932
+        },
+        "TileManager::PrepareToDraw": {
+          "count": 1308,
+          "durationMs": 15.478
+        },
+        "TileTaskManagerImpl::CheckForCompletedTasks": {
+          "count": 2354,
+          "durationMs": 5.007
+        },
+        "TileManager::CheckPendingGpuWorkAndIssueSignals": {
+          "count": 2474,
+          "durationMs": 26.646
+        },
+        "TileManager::IsReadyToDraw": {
+          "count": 1308,
+          "durationMs": 3.048
+        },
+        "TileManager::PrepareToDrawFinished": {
+          "count": 1308,
+          "durationMs": 0
+        },
+        "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 485,
+          "durationMs": 15.164
+        },
+        "BeginFrame": {
+          "count": 1307,
+          "durationMs": 0
+        },
+        "ExternalBeginFrameSource::OnBeginFrame": {
+          "count": 2614,
+          "durationMs": 137.481
+        },
+        "SendBeginFrameDecision": {
+          "count": 1307,
+          "durationMs": 1.744
+        },
+        "Scheduler::BeginFrame": {
+          "count": 1307,
+          "durationMs": 68.967
+        },
+        "ProxyImpl::SetNeedsCommitOnImplThread": {
+          "count": 2376,
+          "durationMs": 4.812
+        },
+        "PrePaint": {
+          "count": 1453,
+          "durationMs": 239.676
+        },
+        "SchedulerStateMachine::SetNeedsPrepareTiles": {
+          "count": 864,
+          "durationMs": 0.382
+        },
+        "LayerTreeImpl::UpdateTiles": {
+          "count": 1459,
+          "durationMs": 11.239
+        },
+        "DrawFrame": {
+          "count": 823,
+          "durationMs": 0
+        },
+        "ProxyImpl::ScheduledActionPrepareTiles": {
+          "count": 239,
+          "durationMs": 8.088
+        },
+        "TileManager::PrepareTiles": {
+          "count": 864,
+          "durationMs": 30.762
+        },
+        "TileManager::AssignGpuMemoryToTiles": {
+          "count": 864,
+          "durationMs": 9.383
+        },
+        "TileManager::ScheduleTasks": {
+          "count": 864,
+          "durationMs": 15.491
+        },
+        "auto cc::(anonymous namespace)::InsertNodeForTask(TaskGraph *, TileTask *, uint16_t, uint16_t, size_t, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 2978,
+          "durationMs": 1.633
+        },
+        "DidFinishRunningAllTilesTask::RunOnWorkerThread": {
+          "count": 864,
+          "durationMs": 0.805
+        },
+        "TileTaskManagerImpl::ScheduleTasks": {
+          "count": 864,
+          "durationMs": 3.37
+        },
+        "DidPrepareTiles": {
+          "count": 864,
+          "durationMs": 0
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForActivation": {
+          "count": 862,
+          "durationMs": 2.277
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForDraw": {
+          "count": 862,
+          "durationMs": 1.48
+        },
+        "TileManager::DidFinishRunningAllTileTasks": {
+          "count": 861,
+          "durationMs": 0.625
+        },
+        "Surface::CommitFrame": {
+          "count": 823,
+          "durationMs": 15.485
+        },
+        "TileManager::CheckForCompletedTasksAndIssueSignals": {
+          "count": 1043,
+          "durationMs": 22.499
+        },
+        "DisplayScheduler::BeginFrame": {
+          "count": 1047,
+          "durationMs": 15.212
+        },
+        "DisplayScheduler::ScheduleBeginFrameDeadline": {
+          "count": 3608,
+          "durationMs": 14.472
+        },
+        "Waiting for next BeginFrame": {
+          "count": 889,
+          "durationMs": 0
+        },
+        "DisplayScheduler::OnBeginFrameDeadline": {
+          "count": 981,
+          "durationMs": 132.671
+        },
+        "DirectRenderer::DrawFrame": {
+          "count": 757,
+          "durationMs": 74.243
+        },
+        "SkiaOutputSurfaceImplOnGpu::FinishPaintRenderPass": {
+          "count": 827,
+          "durationMs": 104.011
+        },
+        "Paint": {
+          "count": 310,
+          "durationMs": 133.233
+        },
+        "ProxyImpl::ReadyToCommit": {
+          "count": 1857,
+          "durationMs": 76.302
+        },
+        "Scheduler::NotifyReadyToCommit": {
+          "count": 619,
+          "durationMs": 2.512
+        },
+        "ProxyImpl::Commit": {
+          "count": 1857,
+          "durationMs": 18.246
+        },
+        "LayerTreeHostImpl::BeginCommit": {
+          "count": 619,
+          "durationMs": 3.752
+        },
+        "LayerTreeHostImpl::FinishCommit": {
+          "count": 619,
+          "durationMs": 12.076
+        },
+        "LayerTreeHostImpl::CommitComplete": {
+          "count": 1857,
+          "durationMs": 50.946
+        },
+        "TileManager::IsReadyToActivate": {
+          "count": 625,
+          "durationMs": 1.304
+        },
+        "LayerTreeHostImpl::NotifyTileStateChanged": {
+          "count": 738,
+          "durationMs": 0.476
+        },
+        "RasterSource::PerformSolidColorAnalysis": {
+          "count": 376,
+          "durationMs": 1.162
+        },
+        "RasterizerTaskImpl::RunOnWorkerThread": {
+          "count": 375,
+          "durationMs": 15.641
+        },
+        "RasterTask": {
+          "count": 375,
+          "durationMs": 14.526
+        },
+        "GpuRasterBuffer::Playback": {
+          "count": 375,
+          "durationMs": 13.537
+        },
+        "TileManager::AssignGpuMemory tile violates memory policy": {
+          "count": 617,
+          "durationMs": 0
+        },
+        "SendBeginMainFrameToCommit": {
+          "count": 2570,
+          "durationMs": 0
+        },
+        "Commit": {
+          "count": 1254,
+          "durationMs": 0
+        },
+        "EndCommitToActivation": {
+          "count": 1254,
+          "durationMs": 0
+        },
+        "RendererMainFinishedToCommit": {
+          "count": 10,
+          "durationMs": 0
+        }
+      },
+      "scroll": {
+        "durationMs": 12860.9,
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7.1,
+        "framesOver16_7": 0.237,
+        "framesOver33": 0,
+        "frames": 843,
+        "scrollPixels": 5576,
+        "pageHeight": 11695,
+        "gestureCount": 12,
+        "gestureDistance": 640,
+        "presentedFrames": 823,
+        "droppedFrames": 128,
+        "droppedShare": 13.46,
+        "frameMethod": "cc/viz trace",
+        "frameEvents": {
+          "BeginFrame": 1307,
+          "DrawFrame": 823,
+          "FramePresented": 0,
+          "DroppedFrame": 128,
+          "DisplayItemList": 0
+        }
+      },
+      "layers": {
+        "count": 11,
+        "estimatedBytes": 22195856,
+        "items": [
+          {
+            "id": "58",
+            "name": "layer-58",
+            "width": 0,
+            "height": 0,
+            "estimatedBytes": 0,
+            "compositingReasons": []
+          },
+          {
+            "id": "59",
+            "name": "#document",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "60",
+            "name": "#document",
+            "width": 390,
+            "height": 11695,
+            "estimatedBytes": 18244200,
+            "compositingReasons": []
+          },
+          {
+            "id": "61",
+            "name": "div.track",
+            "width": 3885,
+            "height": 38,
+            "estimatedBytes": 590520,
+            "compositingReasons": []
+          },
+          {
+            "id": "62",
+            "name": "header",
+            "width": 390,
+            "height": 64,
+            "estimatedBytes": 99840,
+            "compositingReasons": []
+          },
+          {
+            "id": "68",
+            "name": "footer",
+            "width": 390,
+            "height": 319,
+            "estimatedBytes": 497640,
+            "compositingReasons": []
+          },
+          {
+            "id": "64",
+            "name": "div.scroll-progress",
+            "width": 390,
+            "height": 3,
+            "estimatedBytes": 4680,
+            "compositingReasons": []
+          },
+          {
+            "id": "65",
+            "name": "div.mobile-action.passed",
+            "width": 390,
+            "height": 68,
+            "estimatedBytes": 106080,
+            "compositingReasons": []
+          },
+          {
+            "id": "55",
+            "name": "layer-55",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "56",
+            "name": "layer-56",
+            "width": 386,
+            "height": 4,
+            "estimatedBytes": 6176,
+            "compositingReasons": []
+          },
+          {
+            "id": "57",
+            "name": "layer-57",
+            "width": 4,
+            "height": 840,
+            "estimatedBytes": 13440,
+            "compositingReasons": []
+          }
+        ]
+      }
+    },
+    {
+      "run": 4,
+      "lcpMs": 1760,
+      "lcpElement": "img",
+      "cls": 0,
+      "longTaskMs": 972,
+      "transfer": {
+        "js": 54539,
+        "html": 7423,
+        "css": 5094,
+        "fonts": 107083,
+        "images": 287262,
+        "other": 0,
+        "total": 461401
+      },
+      "mainThread": {
+        "scriptingMs": 682.85,
+        "styleMs": 312.687,
+        "layoutMs": 12.314,
+        "paintMs": 148.678,
+        "compositeMs": 0
+      },
+      "traceCompositeMs": 52.753,
+      "traceSummary": {
+        "ProxyImpl::SetNeedsCommitOnImplThread": {
+          "count": 2356,
+          "durationMs": 4.717
+        },
+        "PrePaint": {
+          "count": 1449,
+          "durationMs": 260.7
+        },
+        "LayerTreeHost::WaitForCommitCompletion": {
+          "count": 1277,
+          "durationMs": 28.076
+        },
+        "TileManager::PrepareToDraw": {
+          "count": 1310,
+          "durationMs": 16.09
+        },
+        "TileTaskManagerImpl::CheckForCompletedTasks": {
+          "count": 2357,
+          "durationMs": 5.284
+        },
+        "TileManager::CheckPendingGpuWorkAndIssueSignals": {
+          "count": 2477,
+          "durationMs": 27.508
+        },
+        "TileManager::IsReadyToDraw": {
+          "count": 1310,
+          "durationMs": 3.255
+        },
+        "TileManager::PrepareToDrawFinished": {
+          "count": 1310,
+          "durationMs": 0
+        },
+        "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 480,
+          "durationMs": 15.219
+        },
+        "BeginFrame": {
+          "count": 1310,
+          "durationMs": 0
+        },
+        "ExternalBeginFrameSource::OnBeginFrame": {
+          "count": 2620,
+          "durationMs": 143.137
+        },
+        "SendBeginFrameDecision": {
+          "count": 1310,
+          "durationMs": 1.757
+        },
+        "Scheduler::BeginFrame": {
+          "count": 1310,
+          "durationMs": 71.497
+        },
+        "SchedulerStateMachine::SetNeedsPrepareTiles": {
+          "count": 868,
+          "durationMs": 0.359
+        },
+        "LayerTreeImpl::UpdateTiles": {
+          "count": 1459,
+          "durationMs": 12.055
+        },
+        "DrawFrame": {
+          "count": 830,
+          "durationMs": 0
+        },
+        "ProxyImpl::ScheduledActionPrepareTiles": {
+          "count": 247,
+          "durationMs": 9.175
+        },
+        "TileManager::PrepareTiles": {
+          "count": 868,
+          "durationMs": 33.458
+        },
+        "TileManager::AssignGpuMemoryToTiles": {
+          "count": 868,
+          "durationMs": 10.295
+        },
+        "TileManager::ScheduleTasks": {
+          "count": 868,
+          "durationMs": 16.758
+        },
+        "auto cc::(anonymous namespace)::InsertNodeForTask(TaskGraph *, TileTask *, uint16_t, uint16_t, size_t, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 3005,
+          "durationMs": 1.797
+        },
+        "DidFinishRunningAllTilesTask::RunOnWorkerThread": {
+          "count": 868,
+          "durationMs": 0.715
+        },
+        "TileTaskManagerImpl::ScheduleTasks": {
+          "count": 868,
+          "durationMs": 3.71
+        },
+        "DidPrepareTiles": {
+          "count": 868,
+          "durationMs": 0
+        },
+        "Surface::CommitFrame": {
+          "count": 830,
+          "durationMs": 16.835
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForActivation": {
+          "count": 864,
+          "durationMs": 2.51
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForDraw": {
+          "count": 864,
+          "durationMs": 1.731
+        },
+        "DisplayScheduler::BeginFrame": {
+          "count": 1050,
+          "durationMs": 16.238
+        },
+        "TileManager::DidFinishRunningAllTileTasks": {
+          "count": 864,
+          "durationMs": 0.674
+        },
+        "TileManager::CheckForCompletedTasksAndIssueSignals": {
+          "count": 1043,
+          "durationMs": 22.926
+        },
+        "DisplayScheduler::ScheduleBeginFrameDeadline": {
+          "count": 3630,
+          "durationMs": 15.572
+        },
+        "Waiting for next BeginFrame": {
+          "count": 895,
+          "durationMs": 0
+        },
+        "DisplayScheduler::OnBeginFrameDeadline": {
+          "count": 985,
+          "durationMs": 141.92
+        },
+        "DirectRenderer::DrawFrame": {
+          "count": 762,
+          "durationMs": 79.413
+        },
+        "SkiaOutputSurfaceImplOnGpu::FinishPaintRenderPass": {
+          "count": 831,
+          "durationMs": 108.804
+        },
+        "Paint": {
+          "count": 308,
+          "durationMs": 148.678
+        },
+        "ProxyImpl::ReadyToCommit": {
+          "count": 1851,
+          "durationMs": 81.275
+        },
+        "Scheduler::NotifyReadyToCommit": {
+          "count": 617,
+          "durationMs": 2.521
+        },
+        "ProxyImpl::Commit": {
+          "count": 1851,
+          "durationMs": 19.201
+        },
+        "LayerTreeHostImpl::BeginCommit": {
+          "count": 617,
+          "durationMs": 3.799
+        },
+        "LayerTreeHostImpl::FinishCommit": {
+          "count": 617,
+          "durationMs": 12.918
+        },
+        "LayerTreeHostImpl::CommitComplete": {
+          "count": 1851,
+          "durationMs": 54.868
+        },
+        "TileManager::IsReadyToActivate": {
+          "count": 621,
+          "durationMs": 1.301
+        },
+        "LayerTreeHostImpl::NotifyTileStateChanged": {
+          "count": 765,
+          "durationMs": 0.452
+        },
+        "RasterSource::PerformSolidColorAnalysis": {
+          "count": 390,
+          "durationMs": 1.336
+        },
+        "RasterizerTaskImpl::RunOnWorkerThread": {
+          "count": 389,
+          "durationMs": 17.299
+        },
+        "RasterTask": {
+          "count": 389,
+          "durationMs": 16.003
+        },
+        "GpuRasterBuffer::Playback": {
+          "count": 389,
+          "durationMs": 14.832
+        },
+        "TileManager::AssignGpuMemory tile violates memory policy": {
+          "count": 610,
+          "durationMs": 0
+        },
+        "SendBeginMainFrameToCommit": {
+          "count": 2564,
+          "durationMs": 0
+        },
+        "Commit": {
+          "count": 1250,
+          "durationMs": 0
+        },
+        "EndCommitToActivation": {
+          "count": 1250,
+          "durationMs": 0
+        },
+        "RendererMainFinishedToCommit": {
+          "count": 6,
+          "durationMs": 0
+        }
+      },
+      "scroll": {
+        "durationMs": 12457.4,
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7.1,
+        "framesOver16_7": 0.12,
+        "framesOver33": 0,
+        "frames": 833,
+        "scrollPixels": 5576,
+        "pageHeight": 11695,
+        "gestureCount": 12,
+        "gestureDistance": 640,
+        "presentedFrames": 830,
+        "droppedFrames": 134,
+        "droppedShare": 13.9,
+        "frameMethod": "cc/viz trace",
+        "frameEvents": {
+          "BeginFrame": 1310,
+          "DrawFrame": 830,
+          "FramePresented": 0,
+          "DroppedFrame": 134,
+          "DisplayItemList": 0
+        }
+      },
+      "layers": {
+        "count": 11,
+        "estimatedBytes": 22195856,
+        "items": [
+          {
+            "id": "81",
+            "name": "layer-81",
+            "width": 0,
+            "height": 0,
+            "estimatedBytes": 0,
+            "compositingReasons": []
+          },
+          {
+            "id": "82",
+            "name": "#document",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "83",
+            "name": "#document",
+            "width": 390,
+            "height": 11695,
+            "estimatedBytes": 18244200,
+            "compositingReasons": []
+          },
+          {
+            "id": "84",
+            "name": "div.track",
+            "width": 3885,
+            "height": 38,
+            "estimatedBytes": 590520,
+            "compositingReasons": []
+          },
+          {
+            "id": "85",
+            "name": "header",
+            "width": 390,
+            "height": 64,
+            "estimatedBytes": 99840,
+            "compositingReasons": []
+          },
+          {
+            "id": "91",
+            "name": "footer",
+            "width": 390,
+            "height": 319,
+            "estimatedBytes": 497640,
+            "compositingReasons": []
+          },
+          {
+            "id": "87",
+            "name": "div.scroll-progress",
+            "width": 390,
+            "height": 3,
+            "estimatedBytes": 4680,
+            "compositingReasons": []
+          },
+          {
+            "id": "88",
+            "name": "div.mobile-action.passed",
+            "width": 390,
+            "height": 68,
+            "estimatedBytes": 106080,
+            "compositingReasons": []
+          },
+          {
+            "id": "78",
+            "name": "layer-78",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "79",
+            "name": "layer-79",
+            "width": 386,
+            "height": 4,
+            "estimatedBytes": 6176,
+            "compositingReasons": []
+          },
+          {
+            "id": "80",
+            "name": "layer-80",
+            "width": 4,
+            "height": 840,
+            "estimatedBytes": 13440,
+            "compositingReasons": []
+          }
+        ]
+      }
+    },
+    {
+      "run": 5,
+      "lcpMs": 1748,
+      "lcpElement": "img",
+      "cls": 0,
+      "longTaskMs": 1040,
+      "transfer": {
+        "js": 54539,
+        "html": 7423,
+        "css": 5094,
+        "fonts": 107083,
+        "images": 287262,
+        "other": 0,
+        "total": 461401
+      },
+      "mainThread": {
+        "scriptingMs": 639.544,
+        "styleMs": 290.778,
+        "layoutMs": 16.58,
+        "paintMs": 139.539,
+        "compositeMs": 0
+      },
+      "traceCompositeMs": 51.256,
+      "traceSummary": {
+        "BeginFrame": {
+          "count": 1329,
+          "durationMs": 0
+        },
+        "ExternalBeginFrameSource::OnBeginFrame": {
+          "count": 2658,
+          "durationMs": 143.13
+        },
+        "SendBeginFrameDecision": {
+          "count": 1329,
+          "durationMs": 1.742
+        },
+        "Scheduler::BeginFrame": {
+          "count": 1329,
+          "durationMs": 72.241
+        },
+        "ProxyImpl::SetNeedsCommitOnImplThread": {
+          "count": 2361,
+          "durationMs": 4.72
+        },
+        "PrePaint": {
+          "count": 1466,
+          "durationMs": 254.012
+        },
+        "LayerTreeHost::WaitForCommitCompletion": {
+          "count": 1286,
+          "durationMs": 24.156
+        },
+        "TileManager::PrepareToDraw": {
+          "count": 1329,
+          "durationMs": 16.722
+        },
+        "TileTaskManagerImpl::CheckForCompletedTasks": {
+          "count": 2388,
+          "durationMs": 5.503
+        },
+        "TileManager::CheckPendingGpuWorkAndIssueSignals": {
+          "count": 2510,
+          "durationMs": 27.899
+        },
+        "TileManager::IsReadyToDraw": {
+          "count": 1329,
+          "durationMs": 3.414
+        },
+        "TileManager::PrepareToDrawFinished": {
+          "count": 1329,
+          "durationMs": 0
+        },
+        "auto cc::Scheduler::SendDidNotProduceFrame(const viz::BeginFrameArgs &, FrameSkippedReason)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 494,
+          "durationMs": 16.403
+        },
+        "SchedulerStateMachine::SetNeedsPrepareTiles": {
+          "count": 873,
+          "durationMs": 0.357
+        },
+        "LayerTreeImpl::UpdateTiles": {
+          "count": 1467,
+          "durationMs": 12.168
+        },
+        "DrawFrame": {
+          "count": 835,
+          "durationMs": 0
+        },
+        "ProxyImpl::ScheduledActionPrepareTiles": {
+          "count": 249,
+          "durationMs": 8.913
+        },
+        "TileManager::PrepareTiles": {
+          "count": 873,
+          "durationMs": 33.011
+        },
+        "TileManager::AssignGpuMemoryToTiles": {
+          "count": 873,
+          "durationMs": 10.471
+        },
+        "TileManager::ScheduleTasks": {
+          "count": 873,
+          "durationMs": 16.343
+        },
+        "auto cc::(anonymous namespace)::InsertNodeForTask(TaskGraph *, TileTask *, uint16_t, uint16_t, size_t, bool)::(lambda)::operator()()::(lambda)::operator()(uint32_t) const": {
+          "count": 3018,
+          "durationMs": 1.811
+        },
+        "DidFinishRunningAllTilesTask::RunOnWorkerThread": {
+          "count": 872,
+          "durationMs": 0.656
+        },
+        "Surface::CommitFrame": {
+          "count": 835,
+          "durationMs": 16.345
+        },
+        "TileTaskManagerImpl::ScheduleTasks": {
+          "count": 873,
+          "durationMs": 3.512
+        },
+        "DisplayScheduler::BeginFrame": {
+          "count": 1057,
+          "durationMs": 15.517
+        },
+        "DisplayScheduler::ScheduleBeginFrameDeadline": {
+          "count": 3652,
+          "durationMs": 15.021
+        },
+        "Waiting for next BeginFrame": {
+          "count": 901,
+          "durationMs": 0
+        },
+        "DidPrepareTiles": {
+          "count": 873,
+          "durationMs": 0
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForActivation": {
+          "count": 868,
+          "durationMs": 2.504
+        },
+        "DisplayScheduler::OnBeginFrameDeadline": {
+          "count": 991,
+          "durationMs": 139.415
+        },
+        "TileManager::DidFinishRunningTileTasksRequiredForDraw": {
+          "count": 868,
+          "durationMs": 1.625
+        },
+        "TileManager::DidFinishRunningAllTileTasks": {
+          "count": 868,
+          "durationMs": 0.692
+        },
+        "TileManager::CheckForCompletedTasksAndIssueSignals": {
+          "count": 1053,
+          "durationMs": 23.21
+        },
+        "DirectRenderer::DrawFrame": {
+          "count": 765,
+          "durationMs": 78.116
+        },
+        "SkiaOutputSurfaceImplOnGpu::FinishPaintRenderPass": {
+          "count": 835,
+          "durationMs": 108.087
+        },
+        "Paint": {
+          "count": 307,
+          "durationMs": 139.539
+        },
+        "ProxyImpl::ReadyToCommit": {
+          "count": 1860,
+          "durationMs": 79.492
+        },
+        "Scheduler::NotifyReadyToCommit": {
+          "count": 620,
+          "durationMs": 2.476
+        },
+        "ProxyImpl::Commit": {
+          "count": 1860,
+          "durationMs": 18.723
+        },
+        "LayerTreeHostImpl::BeginCommit": {
+          "count": 620,
+          "durationMs": 3.686
+        },
+        "LayerTreeHostImpl::FinishCommit": {
+          "count": 620,
+          "durationMs": 12.502
+        },
+        "LayerTreeHostImpl::CommitComplete": {
+          "count": 1860,
+          "durationMs": 53.581
+        },
+        "TileManager::IsReadyToActivate": {
+          "count": 624,
+          "durationMs": 1.315
+        },
+        "LayerTreeHostImpl::NotifyTileStateChanged": {
+          "count": 761,
+          "durationMs": 0.445
+        },
+        "RasterSource::PerformSolidColorAnalysis": {
+          "count": 388,
+          "durationMs": 1.633
+        },
+        "RasterizerTaskImpl::RunOnWorkerThread": {
+          "count": 387,
+          "durationMs": 16.474
+        },
+        "RasterTask": {
+          "count": 387,
+          "durationMs": 15.251
+        },
+        "GpuRasterBuffer::Playback": {
+          "count": 387,
+          "durationMs": 14.261
+        },
+        "TileManager::AssignGpuMemory tile violates memory policy": {
+          "count": 616,
+          "durationMs": 0
+        },
+        "SendBeginMainFrameToCommit": {
+          "count": 2586,
+          "durationMs": 0
+        },
+        "Commit": {
+          "count": 1256,
+          "durationMs": 0
+        },
+        "EndCommitToActivation": {
+          "count": 1256,
+          "durationMs": 0
+        },
+        "RendererMainFinishedToCommit": {
+          "count": 2,
+          "durationMs": 0
+        }
+      },
+      "scroll": {
+        "durationMs": 12660.2,
+        "rafP50Ms": 6.9,
+        "rafP95Ms": 7.1,
+        "framesOver16_7": 0.24,
+        "framesOver33": 0,
+        "frames": 832,
+        "scrollPixels": 5477,
+        "pageHeight": 11695,
+        "gestureCount": 12,
+        "gestureDistance": 640,
+        "presentedFrames": 835,
+        "droppedFrames": 146,
+        "droppedShare": 14.883,
+        "frameMethod": "cc/viz trace",
+        "frameEvents": {
+          "BeginFrame": 1329,
+          "DrawFrame": 835,
+          "FramePresented": 0,
+          "DroppedFrame": 146,
+          "DisplayItemList": 0
+        }
+      },
+      "layers": {
+        "count": 11,
+        "estimatedBytes": 22195856,
+        "items": [
+          {
+            "id": "104",
+            "name": "layer-104",
+            "width": 0,
+            "height": 0,
+            "estimatedBytes": 0,
+            "compositingReasons": []
+          },
+          {
+            "id": "105",
+            "name": "#document",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "106",
+            "name": "#document",
+            "width": 390,
+            "height": 11695,
+            "estimatedBytes": 18244200,
+            "compositingReasons": []
+          },
+          {
+            "id": "107",
+            "name": "div.track",
+            "width": 3885,
+            "height": 38,
+            "estimatedBytes": 590520,
+            "compositingReasons": []
+          },
+          {
+            "id": "108",
+            "name": "header",
+            "width": 390,
+            "height": 64,
+            "estimatedBytes": 99840,
+            "compositingReasons": []
+          },
+          {
+            "id": "114",
+            "name": "footer",
+            "width": 390,
+            "height": 319,
+            "estimatedBytes": 497640,
+            "compositingReasons": []
+          },
+          {
+            "id": "110",
+            "name": "div.scroll-progress",
+            "width": 390,
+            "height": 3,
+            "estimatedBytes": 4680,
+            "compositingReasons": []
+          },
+          {
+            "id": "111",
+            "name": "div.mobile-action.passed",
+            "width": 390,
+            "height": 68,
+            "estimatedBytes": 106080,
+            "compositingReasons": []
+          },
+          {
+            "id": "101",
+            "name": "layer-101",
+            "width": 390,
+            "height": 844,
+            "estimatedBytes": 1316640,
+            "compositingReasons": []
+          },
+          {
+            "id": "102",
+            "name": "layer-102",
+            "width": 386,
+            "height": 4,
+            "estimatedBytes": 6176,
+            "compositingReasons": []
+          },
+          {
+            "id": "103",
+            "name": "layer-103",
+            "width": 4,
+            "height": 840,
+            "estimatedBytes": 13440,
+            "compositingReasons": []
+          }
+        ]
+      }
+    }
+  ]
+}

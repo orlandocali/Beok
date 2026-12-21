@@ -1,0 +1,32 @@
+:root {
+  --proposal-almond-bg: #f1dfc5;
+  --proposal-coconut-cream-bg: #fff9e8;
+  --proposal-beeswax-gold-bg: #f0c96a;
+  --proposal-cornstarch-bg: #ece8d4;
+  --proposal-bicarbonate-tint-bg: #dde9e5;
+  --proposal-tone-text: #76428c;
+  --proposal-display-hero: clamp(3rem, 9vw, 6.5rem);
+  --proposal-display-section: clamp(2.25rem, 6vw, 4.5rem);
+  --proposal-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --proposal-body-small: clamp(0.875rem, 0.85rem + 0.15vw, 1rem);
+}
+
+:root[data-theme="dark"] {
+  --proposal-almond-bg: #3f2c21;
+  --proposal-coconut-cream-bg: #24332f;
+  --proposal-beeswax-gold-bg: #5a4519;
+  --proposal-cornstarch-bg: #3c3b2d;
+  --proposal-bicarbonate-tint-bg: #233a3b;
+  --proposal-tone-text: #e7ffc8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --proposal-almond-bg: #3f2c21;
+    --proposal-coconut-cream-bg: #24332f;
+    --proposal-beeswax-gold-bg: #5a4519;
+    --proposal-cornstarch-bg: #3c3b2d;
+    --proposal-bicarbonate-tint-bg: #233a3b;
+    --proposal-tone-text: #e7ffc8;
+  }
+}

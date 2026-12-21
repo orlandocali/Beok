@@ -1,0 +1,262 @@
+{
+  "lcp": [
+    {
+      "commit": "fa86715",
+      "label": "Release 2 baseline",
+      "medianMs": 1424,
+      "stdDevMs": 73.696,
+      "medianElement": "p.sub hero-reveal",
+      "elements": {
+        "p.sub hero-reveal": 3,
+        "span.w hero-reveal": 2
+      }
+    },
+    {
+      "commit": "96f34d7",
+      "label": "font foundation",
+      "medianMs": 1804,
+      "stdDevMs": 86.518,
+      "medianElement": "p.sub hero-reveal",
+      "elements": {
+        "p.sub hero-reveal": 5
+      }
+    },
+    {
+      "commit": "4ca2d6f",
+      "label": "hero font and reveal prototype",
+      "medianMs": 720,
+      "stdDevMs": 60.165,
+      "medianElement": "span.w",
+      "elements": {
+        "span.w": 5
+      }
+    },
+    {
+      "commit": "022eed7",
+      "label": "compact header and action bar",
+      "medianMs": 732,
+      "stdDevMs": 253.937,
+      "medianElement": "span.w",
+      "elements": {
+        "span.w": 4,
+        "span.w word-reveal-ready is-revealed": 1
+      }
+    },
+    {
+      "commit": "08a2ad1",
+      "label": "build-time hero masks",
+      "medianMs": 672,
+      "stdDevMs": 43.672,
+      "medianElement": "span.w",
+      "elements": {
+        "span.w": 5
+      }
+    },
+    {
+      "commit": "c12fab4",
+      "label": "final header CSS cleanup",
+      "medianMs": 704,
+      "stdDevMs": 238.037,
+      "medianElement": "span.w",
+      "elements": {
+        "span.w": 5
+      }
+    },
+    {
+      "commit": "bd6be90",
+      "label": "final JS/config correction",
+      "medianMs": 708,
+      "stdDevMs": 54.471,
+      "medianElement": "span.w",
+      "elements": {
+        "span.w": 5
+      }
+    }
+  ],
+  "scroll": {
+    "baseline": {
+      "medianRafMs": 7,
+      "medianRafP95Ms": 13.9,
+      "rafFrames": 786,
+      "durationMs": 17142.9,
+      "tracePresentedFrames": 996,
+      "traceDroppedFrames": 239,
+      "traceDroppedPercent": 19.35
+    },
+    "final": {
+      "medianRafMs": 7.6,
+      "medianRafP95Ms": 15.5,
+      "rafFrames": 676,
+      "durationMs": 18302.3,
+      "tracePresentedFrames": 1025,
+      "traceDroppedFrames": 313,
+      "traceDroppedPercent": 23.39
+    },
+    "method": "cc/viz trace; presented is DrawFrame, dropped is DroppedFrame",
+    "rafComparable": false,
+    "traceMethodComparable": true
+  },
+  "ideaDeltas": [
+    {
+      "idea": "Font foundation",
+      "commit": "96f34d7",
+      "brotliBytes": 25571,
+      "jsRawBytes": 0,
+      "lcpDeltaMs": 380,
+      "cls": 0
+    },
+    {
+      "idea": "Headline masks",
+      "commit": "4ca2d6f",
+      "brotliBytes": 334,
+      "jsRawBytes": 1055,
+      "lcpDeltaMs": -1084,
+      "cls": 0
+    },
+    {
+      "idea": "Ingredient photo/icon rollout",
+      "commit": "cc84ef1 + 212e1d7",
+      "brotliBytes": 686,
+      "jsRawBytes": -72,
+      "lcpDeltaMs": 28,
+      "cls": 0
+    },
+    {
+      "idea": "Reverse ingredient marquee",
+      "commit": "8c037a3",
+      "brotliBytes": 56,
+      "jsRawBytes": -36,
+      "lcpDeltaMs": 72,
+      "cls": 0
+    },
+    {
+      "idea": "Section tints",
+      "commit": "44afb7b",
+      "brotliBytes": 171,
+      "jsRawBytes": 0,
+      "lcpDeltaMs": -20,
+      "cls": 0
+    },
+    {
+      "idea": "Organic dividers",
+      "commit": "fc3b48a",
+      "brotliBytes": 211,
+      "jsRawBytes": 0,
+      "lcpDeltaMs": -36,
+      "cls": 0
+    },
+    {
+      "idea": "Compact header and sticky action",
+      "commit": "022eed7",
+      "brotliBytes": 230,
+      "jsRawBytes": 91,
+      "lcpDeltaMs": 52,
+      "cls": 0
+    },
+    {
+      "idea": "FAQ motion",
+      "commit": "08a2ad1",
+      "brotliBytes": 134,
+      "jsRawBytes": -13,
+      "lcpDeltaMs": -48,
+      "cls": 0
+    },
+    {
+      "idea": "Language view transitions",
+      "commit": "a91efbd",
+      "brotliBytes": 70,
+      "jsRawBytes": 0,
+      "lcpDeltaMs": 28,
+      "cls": 0
+    }
+  ],
+  "budget": {
+    "transferAddedBytes": 27513,
+    "transferHeadroomBytes": 18567,
+    "jsAddedBytes": 1022,
+    "jsHeadroomBytes": 2,
+    "htmlAddedBytes": 699,
+    "htmlHeadroomBytes": 3397
+  },
+  "compatibility": [
+    {
+      "feature": "font metric override descriptors",
+      "guard": "progressive font-face descriptors; unsupported descriptors are ignored",
+      "unsupportedResult": "Fraunces still renders; fallback face uses normal Georgia metrics"
+    },
+    {
+      "feature": "@view-transition and ::view-transition-*",
+      "guard": "unknown at-rule is ignored; transition pseudo-elements use @supports for normal duration; reduced motion disables animation",
+      "unsupportedResult": "ordinary same-document/cross-document navigation with no transition"
+    },
+    {
+      "feature": "IntersectionObserver",
+      "guard": "\"IntersectionObserver\" in window",
+      "unsupportedResult": "all content remains visible and bands do not get the offscreen pause class"
+    }
+  ],
+  "prohibitedFeatureAudit": {
+    "flexGapAdded": false,
+    "aspectRatioAdded": false,
+    "insetAdded": false,
+    "isWhereHasAdded": false,
+    "individualTransformsAdded": false,
+    "colorMixAdded": false
+  },
+  "stickyBar": [
+    {
+      "locale": "es",
+      "width": 360,
+      "action": "Amazon",
+      "visibleAfterHero": true,
+      "hiddenAtBuy": true,
+      "hiddenAtFooter": true,
+      "bodyPaddingPx": 76,
+      "cls": 0
+    },
+    {
+      "locale": "es",
+      "width": 390,
+      "action": "Amazon",
+      "visibleAfterHero": true,
+      "hiddenAtBuy": true,
+      "hiddenAtFooter": true,
+      "bodyPaddingPx": 76,
+      "cls": 0
+    },
+    {
+      "locale": "de",
+      "width": 360,
+      "action": "WhatsApp",
+      "visibleAfterHero": true,
+      "hiddenAtBuy": true,
+      "hiddenAtFooter": true,
+      "bodyPaddingPx": 76,
+      "cls": 0
+    },
+    {
+      "locale": "de",
+      "width": 390,
+      "action": "WhatsApp",
+      "visibleAfterHero": true,
+      "hiddenAtBuy": true,
+      "hiddenAtFooter": true,
+      "bodyPaddingPx": 76,
+      "cls": 0
+    }
+  ],
+  "packages": {
+    "staging": {
+      "file": "beok-staging-20261211-2018.zip",
+      "sha256": "323A79408B2297556B84B77E9C8AD4638A82A9F267ECE37708510B7A225B2C4F",
+      "bytes": 1928841,
+      "entries": 134
+    },
+    "production": {
+      "file": "beok-production-20261211-2018.zip",
+      "sha256": "4B23886B43EBB3DB9E7EB3209EA66CD8C2080C9B62C33E01F59A2FD12756545B",
+      "bytes": 1929079,
+      "entries": 135
+    }
+  }
+}
