@@ -620,9 +620,6 @@ header {
   color: var(--tone-text);
   padding: 100px clamp(20px, 5vw, 64px);
 }
-.product-strip, .story, #ingredientes, .how-to-use-group, #sobre, #comunidad {
-  border-top: 1px solid var(--hairline);
-}
 .product-strip {
   background: var(--bg);
   display: grid;
