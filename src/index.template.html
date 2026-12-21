@@ -13,13 +13,13 @@
     <meta
       id="theme-color-light"
       name="theme-color"
-      content="#fbfbf3"
+      content="#fefef5"
       media="(prefers-color-scheme: light)"
     />
     <meta
       id="theme-color-dark"
       name="theme-color"
-      content="#071f26"
+      content="#0c5466"
       media="(prefers-color-scheme: dark)"
     />
     <link rel="canonical" href="{{canonical}}" />
@@ -220,10 +220,11 @@
             <p class="benefit">{{t "ingredient.cornstarchBenefit"}}</p>
           </div>
         </div>
+      </section>
         <div class="how-to-use-group" id="uso-group">
           <div class="how-to-use rv" id="uso" data-reveal>
             <div>
-              <h3>{{t "use.title"}}</h3>
+              <h2>{{t "use.title"}}</h2>
               <ol>
                 <li>{{t "use.step1"}}</li>
                 <li>{{t "use.step2"}}</li>
@@ -233,7 +234,7 @@
           </div>
           <div class="how-to-use how-to-use--precautions rv" id="precauciones" data-reveal>
             <div>
-              <h3>{{t "precautions.title"}}</h3>
+              <h2>{{t "precautions.title"}}</h2>
               <ul>
                 <li>{{t "precautions.item1"}}</li>
                 <li>{{t "precautions.item2"}}</li>
@@ -247,7 +248,6 @@
             </div>
           </div>
         </div>
-      </section>
 
       <div class="band band-ingredients" aria-hidden="true">
         <div class="rot">
@@ -267,9 +267,11 @@
       </div>
 
       <section class="slide s" id="sobre" data-reveal>
-        <h2 class="rv">{{t "about.title"}}</h2>
-        <p class="lead rv">{{t "about.text"}}</p>
         <div class="about-layout rv">
+          <div class="about-intro">
+            <h2 class="rv">{{t "about.title"}}</h2>
+            <p class="lead rv">{{t "about.text"}}</p>
+          </div>
           <dl class="about-facts">
             <div><dt>{{t "about.fact.size.label"}}</dt><dd>{{t "about.fact.size.value"}}</dd></div>
             <div><dt>{{t "about.fact.texture.label"}}</dt><dd>{{t "about.fact.texture.value"}}</dd></div>

@@ -15,65 +15,59 @@ function contrast(fg, bg) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-const pairs = [
-  ["body text", "light", "default", "#76428c", "#fbfbf3", 4.5],
-  ["muted text", "light", "default", "#76428c", "#fbfbf3", 4.5],
-  ["header/nav", "light", "default", "#76428c", "#fbfbf3", 4.5],
-  ["buy block", "light", "default", "#e7ffc8", "#0c5466", 4.5],
-  ["body text", "dark", "default", "#e7ffc8", "#071f26", 4.5],
-  ["muted text", "dark", "default", "#dfcfaf", "#071f26", 4.5],
-  ["header/nav", "dark", "default", "#e7ffc8", "#0c5466", 4.5],
-  ["buy block", "dark", "default", "#e7ffc8", "#071f26", 4.5],
-  ["almond proposal", "light", "default", "#76428c", "#f1dfc5", 4.5],
-  ["coconut cream proposal", "light", "default", "#76428c", "#fff9e8", 4.5],
-  ["beeswax gold proposal", "light", "default", "#76428c", "#f0c96a", 4.5],
-  ["cornstarch proposal", "light", "default", "#76428c", "#ece8d4", 4.5],
-  ["bicarbonate tint proposal", "light", "default", "#76428c", "#dde9e5", 4.5],
-  ["almond proposal", "dark", "default", "#e7ffc8", "#3f2c21", 4.5],
-  ["coconut cream proposal", "dark", "default", "#e7ffc8", "#24332f", 4.5],
-  ["beeswax gold proposal", "dark", "default", "#e7ffc8", "#5a4519", 4.5],
-  ["cornstarch proposal", "dark", "default", "#e7ffc8", "#3c3b2d", 4.5],
-  ["bicarbonate tint proposal", "dark", "default", "#e7ffc8", "#233a3b", 4.5],
-  ["about section", "light", "default", "#76428c", "#fff9e8", 4.5],
-  ["about section", "dark", "default", "#e7ffc8", "#24332f", 4.5],
-  ["about muted text", "light", "default", "#76428c", "#fff9e8", 4.5],
-  ["about muted text", "dark", "default", "#dfcfaf", "#24332f", 4.5],
-  ["about heading", "light", "default", "#76428c", "#fff9e8", 4.5],
-  ["about heading", "dark", "default", "#b299d8", "#24332f", 4.5],
-  ["precautions card", "light", "default", "#76428c", "#f1dfc5", 4.5],
-  ["precautions card", "dark", "default", "#e7ffc8", "#3f2c21", 4.5],
-  ["about body", "light", "default", "#76428c", "#fbfbf3", 4.5],
-  ["about body", "dark", "default", "#e7ffc8", "#071f26", 4.5],
-  ["about title", "light", "default", "#76428c", "#fbfbf3", 4.5],
-  ["about title", "dark", "default", "#b299d8", "#071f26", 4.5],
-  ["about facts", "light", "default", "#76428c", "#fff9e8", 4.5],
-  ["about facts", "dark", "default", "#e7ffc8", "#24332f", 4.5],
-  ["about benefits", "light", "default", "#76428c", "#ece8d4", 4.5],
-  ["about benefits", "dark", "default", "#e7ffc8", "#3c3b2d", 4.5],
-  ["about ideal", "light", "default", "#76428c", "#dde9e5", 4.5],
-  ["about ideal", "dark", "default", "#e7ffc8", "#233a3b", 4.5],
-  ["buy price note", "light", "default", "#e7ffc8", "#0c5466", 4.5],
-  ["buy price note", "dark", "default", "#e7ffc8", "#071f26", 4.5],
-];
+const cream = "#fefef5";
+const lime = "#e7ffc8";
+const purple = "#76428c";
+const lilac = "#b299d8";
+const mint = "#b1ffd3";
+const teal = "#0c5466";
+
+function overlay(foreground, background, alpha) {
+  const fg = hexToRgb(foreground);
+  const bg = hexToRgb(background);
+  return `#${fg.map((v, i) => Math.round(v * alpha + bg[i] * (1 - alpha)).toString(16).padStart(2, "0")).join("")}`;
+}
+
+const raised = overlay(cream, teal, 0.07);
+const nestedRaised = overlay(cream, raised, 0.07);
+const pairs = [];
+for (const [band, bg] of [["cream", cream], ["lime", lime], ["mint", mint]]) {
+  pairs.push([`${band} body/headings`, "light", "default", purple, bg, 4.5]);
+  pairs.push([`${band} secondary/links`, "light", "default", teal, bg, 4.5]);
+}
+for (const [band, bg] of [["page", teal], ["raised band", raised], ["raised card", nestedRaised]]) {
+  pairs.push([`${band} body/headings`, "dark", "default", cream, bg, 4.5]);
+  pairs.push([`${band} secondary`, "dark", "default", lime, bg, 4.5]);
+  pairs.push([`${band} links`, "dark", "default", mint, bg, 4.5]);
+}
+pairs.push(
+  ["buy/FAQ text", "light", "default", cream, teal, 4.5],
+  ["buy/FAQ text", "dark", "default", cream, teal, 4.5],
+  ["buy/FAQ links and markers", "light", "default", mint, teal, 4.5],
+  ["buy/FAQ links and markers", "dark", "default", mint, teal, 4.5],
+  ["light button", "light", "default", purple, lime, 4.5],
+  ["dark button", "dark", "default", teal, mint, 4.5],
+  ["decorative large display", "dark", "default", lilac, teal, 3],
+);
 
 const themes = {
   light: {
-    footer: ["#76428c", "#fbfbf3"],
-    contact: ["#e7ffc8", "#0c5466"],
-    navCta: ["#76428c", "#e7ffc8"],
-    header: ["#76428c", "#fbfbf3"],
-    headerHover: ["#76428c", "#e7ffc8"],
-    themeToggle: ["#76428c", "#fbfbf3"],
-    faq: ["#e7ffc8", "#0c5466"],
+    footer: [teal, cream],
+    contact: [mint, teal],
+    navCta: [purple, lime],
+    header: [purple, cream],
+    headerHover: [purple, lime],
+    themeToggle: [purple, cream],
+    faq: [cream, teal],
   },
   dark: {
-    footer: ["#e7ffc8", "#0c5466"],
-    contact: ["#e7ffc8", "#071f26"],
-    navCta: ["#071f26", "#b1ffd3"],
-    header: ["#e7ffc8", "#0c5466"],
-    headerHover: ["#e7ffc8", "#0c5466"],
-    themeToggle: ["#e7ffc8", "#0c5466"],
-    faq: ["#e7ffc8", "#071f26"],
+    footer: [mint, teal],
+    contact: [mint, teal],
+    navCta: [teal, mint],
+    header: [cream, teal],
+    headerHover: [cream, raised],
+    themeToggle: [cream, teal],
+    faq: [cream, teal],
   },
 };
 
