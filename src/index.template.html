@@ -19,7 +19,7 @@
     <meta
       id="theme-color-dark"
       name="theme-color"
-      content="#0c5466"
+      content="#071f26"
       media="(prefers-color-scheme: dark)"
     />
     <link rel="canonical" href="{{canonical}}" />
@@ -141,32 +141,42 @@
     </header>
 
     <main id="contenido">
-      <section class="slide hero exploded-hero" id="top">
+      <section class="hero" id="top">
+        <picture class="hero-picture">
+          <source media="(max-width: 699px)" srcset="{{heroMobileSrcset}}" sizes="100vw" />
+          <img src="{{heroDesktopSrc}}" srcset="{{heroDesktopSrcset}}" sizes="100vw"
+            width="{{heroWidth}}" height="{{heroHeight}}" fetchpriority="high" decoding="async"
+            alt='{{t "hero.imageAlt"}}' />
+        </picture>
+        <div class="hero-copy">
+          <h1>{{t "hero.title"}}</h1>
+          <p class="sub">{{t "hero.subtitle"}}</p>
+          <div class="cta"><a class="l" href="#ingredientes">{{t "hero.ingredientsLink"}}</a></div>
+        </div>
+      </section>
+
+      <section class="s product-strip" id="producto" data-reveal>
+        <figure class="buy-jar-box">
+          <img src="/assets/img/beok-jar-box.webp"
+            srcset="/assets/img/beok-jar-box-420.webp 420w, /assets/img/beok-jar-box-640.webp 640w"
+            sizes="(min-width: 421px) 420px, calc(100vw - 64px)" width="1024" height="1024"
+            alt='{{t "buy.imageAlt"}}' loading="lazy" decoding="async" />
+        </figure>
         <div>
-          <h1>
-            <span class="w" data-word-reveal>{{w "hero.titleFirst"}}</span>
-            <span class="w" data-word-reveal>{{w "hero.titleSecond"}}</span><br />
-            <span class="w"><em data-word-reveal><span class="word-mask"><span class="word-mask-inner">BEOK</span></span></em></span>
-          </h1>
-          <p class="sub hero-reveal" style="--d: 0.7s">{{t "hero.subtitle"}}</p>
-          <div class="cta rv" style="--d: 0.9s">
-            <a class="l" href="#ingredientes">{{t "hero.ingredientsLink"}}</a>
+          <h2>{{t "product.name"}}</h2>
+          <p class="lead">{{t "buy.description"}}</p>
+          <div class="cta">
+            {{#amazon}}<a class="btn" href="{{amazonUrl}}" target="_blank" rel="noopener noreferrer">{{t "nav.amazon"}}</a>{{/amazon}}
+            {{#whatsapp}}<a class="btn" data-wa-link href="{{whatsappUrl}}" target="_blank" rel="noopener noreferrer" aria-label='{{t "nav.whatsappAria"}}'>WhatsApp</a>{{/whatsapp}}
           </div>
         </div>
-        <div class="pic jar-scene exploded-scene" role="img" aria-label='{{t "scene.label"}}'>
-          <div class="exploded-layout">
-            <div class="exploded-art" aria-hidden="true">
-              <img class="exploded-layer" data-layer="lid" data-spread="-0.034" src="/assets/img/layers/lid.webp" srcset="/assets/img/layers/lid-64.webp 64w, /assets/img/layers/lid-80.webp 80w, /assets/img/layers/lid-96.webp 96w, /assets/img/layers/lid-112.webp 112w, /assets/img/layers/lid-128.webp 128w, /assets/img/layers/lid-160.webp 160w, /assets/img/layers/lid-192.webp 192w, /assets/img/layers/lid-224.webp 224w, /assets/img/layers/lid-256.webp 256w, /assets/img/layers/lid.webp 311w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.50402), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.50402), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.48328 + min(70svh, calc(100svh - 188px)) * 0.01158), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.48328 + min(70svh, calc(100svh - 188px)) * 0.01158), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.48328 + min(70svh, calc(100svh - 188px)) * 0.01158)" alt="" width="311" height="127" loading="lazy" decoding="async" style="--x:29.5573%;--y:5.3052%;--w:40.4948%;--h:9.2297%;--static-y:-36.84%;--static-rotation:-6deg;" />
-              <img class="exploded-layer" data-layer="cream" data-spread="-0.020" src="/assets/img/layers/cream.webp" srcset="/assets/img/layers/cream-64.webp 64w, /assets/img/layers/cream-80.webp 80w, /assets/img/layers/cream-96.webp 96w, /assets/img/layers/cream-112.webp 112w, /assets/img/layers/cream-128.webp 128w, /assets/img/layers/cream-160.webp 160w, /assets/img/layers/cream-192.webp 192w, /assets/img/layers/cream-224.webp 224w, /assets/img/layers/cream-256.webp 256w, /assets/img/layers/cream.webp 341w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.53282), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.53282), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.53282), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.53282), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.53282)" alt="" width="341" height="130" loading="lazy" decoding="async" style="--x:23.5677%;--y:15.5523%;--w:44.4010%;--h:9.4477%;--static-y:-21.17%;" />
-              <img class="exploded-layer" data-layer="coconut" data-spread="-0.006" src="/assets/img/layers/coconut.webp" srcset="/assets/img/layers/coconut-64.webp 64w, /assets/img/layers/coconut-80.webp 80w, /assets/img/layers/coconut-96.webp 96w, /assets/img/layers/coconut-112.webp 112w, /assets/img/layers/coconut-128.webp 128w, /assets/img/layers/coconut-160.webp 160w, /assets/img/layers/coconut-192.webp 192w, /assets/img/layers/coconut-224.webp 224w, /assets/img/layers/coconut-256.webp 256w, /assets/img/layers/coconut-320.webp 320w, /assets/img/layers/coconut-384.webp 384w, /assets/img/layers/coconut.webp 428w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.66876), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.66876), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.66876), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.66876), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.66876)" alt="" width="428" height="159" loading="eager" fetchpriority="high" decoding="async" style="--x:14.7135%;--y:25.2907%;--w:55.7292%;--h:11.5552%;--static-y:-5.19%;" />
-              <img class="exploded-layer" data-layer="almond" data-spread="0.006" src="/assets/img/layers/almond.webp" srcset="/assets/img/layers/almond-64.webp 64w, /assets/img/layers/almond-80.webp 80w, /assets/img/layers/almond-96.webp 96w, /assets/img/layers/almond-112.webp 112w, /assets/img/layers/almond-128.webp 128w, /assets/img/layers/almond-160.webp 160w, /assets/img/layers/almond-192.webp 192w, /assets/img/layers/almond-224.webp 224w, /assets/img/layers/almond-256.webp 256w, /assets/img/layers/almond-320.webp 320w, /assets/img/layers/almond.webp 376w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.5875), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.5875), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.5875), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.5875), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.5875)" alt="" width="376" height="153" loading="lazy" decoding="async" style="--x:21.4844%;--y:36.8459%;--w:48.9583%;--h:11.1192%;--static-y:5.40%;" />
-              <img class="exploded-layer" data-layer="cornstarch" data-spread="0.018" src="/assets/img/layers/cornstarch.webp" srcset="/assets/img/layers/cornstarch-64.webp 64w, /assets/img/layers/cornstarch-80.webp 80w, /assets/img/layers/cornstarch-96.webp 96w, /assets/img/layers/cornstarch-112.webp 112w, /assets/img/layers/cornstarch-128.webp 128w, /assets/img/layers/cornstarch-160.webp 160w, /assets/img/layers/cornstarch-192.webp 192w, /assets/img/layers/cornstarch-224.webp 224w, /assets/img/layers/cornstarch-256.webp 256w, /assets/img/layers/cornstarch-320.webp 320w, /assets/img/layers/cornstarch-384.webp 384w, /assets/img/layers/cornstarch.webp 428w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.66876), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.66876), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.66876), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.66876), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.66876)" alt="" width="428" height="121" loading="lazy" decoding="async" style="--x:20.0521%;--y:48.0378%;--w:55.7292%;--h:8.7936%;--static-y:20.47%;" />
-              <img class="exploded-layer" data-layer="bicarbonate" data-spread="0.030" src="/assets/img/layers/bicarbonate.webp" srcset="/assets/img/layers/bicarbonate-64.webp 64w, /assets/img/layers/bicarbonate-80.webp 80w, /assets/img/layers/bicarbonate-96.webp 96w, /assets/img/layers/bicarbonate-112.webp 112w, /assets/img/layers/bicarbonate-128.webp 128w, /assets/img/layers/bicarbonate-160.webp 160w, /assets/img/layers/bicarbonate-192.webp 192w, /assets/img/layers/bicarbonate-224.webp 224w, /assets/img/layers/bicarbonate-256.webp 256w, /assets/img/layers/bicarbonate-320.webp 320w, /assets/img/layers/bicarbonate-384.webp 384w, /assets/img/layers/bicarbonate.webp 437w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.68282), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.68282), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.68282), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.68282), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.68282)" alt="" width="437" height="129" loading="lazy" decoding="async" style="--x:21.2240%;--y:56.8314%;--w:56.9010%;--h:9.3750%;--static-y:32.00%;" />
-              <img class="exploded-layer" data-layer="beeswax" data-spread="0.042" src="/assets/img/layers/beeswax.webp" srcset="/assets/img/layers/beeswax-64.webp 64w, /assets/img/layers/beeswax-80.webp 80w, /assets/img/layers/beeswax-96.webp 96w, /assets/img/layers/beeswax-112.webp 112w, /assets/img/layers/beeswax-128.webp 128w, /assets/img/layers/beeswax-160.webp 160w, /assets/img/layers/beeswax-192.webp 192w, /assets/img/layers/beeswax-224.webp 224w, /assets/img/layers/beeswax-256.webp 256w, /assets/img/layers/beeswax-320.webp 320w, /assets/img/layers/beeswax.webp 334w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.52188), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.52188), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.52188), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.52188), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.52188)" alt="" width="334" height="128" loading="lazy" decoding="async" style="--x:26.5625%;--y:66.2791%;--w:43.4896%;--h:9.3023%;--static-y:45.15%;" />
-              <img class="exploded-layer" data-layer="jar" data-spread="0.050" src="/assets/img/layers/jar.webp" srcset="/assets/img/layers/jar-64.webp 64w, /assets/img/layers/jar-80.webp 80w, /assets/img/layers/jar-96.webp 96w, /assets/img/layers/jar-112.webp 112w, /assets/img/layers/jar-128.webp 128w, /assets/img/layers/jar-160.webp 160w, /assets/img/layers/jar-192.webp 192w, /assets/img/layers/jar-224.webp 224w, /assets/img/layers/jar-256.webp 256w, /assets/img/layers/jar.webp 293w" sizes="(max-width: 640px) calc(min(29.02326svh, calc(55.81395svh - 80.3721px)) * 0.45782), (max-width: 820px) calc(min(29.02326svh, calc(55.81395svh - 55.81395px)) * 0.45782), (max-width: 1280px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(45.5vw - 22px)) * 0.45782), (max-width: 1400px) calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(51vw - 92.4px)) * 0.45782), calc(min(39.06977svh, calc(55.81395svh - 104.93023px), calc(55vw - 148.4px)) * 0.45782)" alt="" width="293" height="255" loading="eager" fetchpriority="high" decoding="async" style="--x:30.8594%;--y:77.1802%;--w:38.1510%;--h:18.5320%;--static-y:26.98%;" />
-            </div>
-          </div>
-        </div>
+      </section>
+
+      <section class="s story" id="historia" data-reveal>
+        <h2>{{t "story.title"}}</h2>
+        <p>{{t "story.p1"}}</p>
+        <p>{{t "story.p2"}}</p>
+        <blockquote>{{t "story.quote"}}</blockquote>
       </section>
 
       <div class="band" aria-hidden="true">
@@ -220,6 +230,7 @@
             <p class="benefit">{{t "ingredient.cornstarchBenefit"}}</p>
           </div>
         </div>
+        <p class="inci"><strong>{{t "ingredients.inciLabel"}}</strong>: {{t "ingredients.inci"}}</p>
       </section>
         <div class="how-to-use-group" id="uso-group">
           <div class="how-to-use rv" id="uso" data-reveal>
@@ -278,6 +289,7 @@
             <div><dt>{{t "about.fact.made.label"}}</dt><dd>{{t "about.fact.made.value"}}</dd></div>
             <div><dt>{{t "about.fact.use.label"}}</dt><dd>{{t "about.fact.use.value"}}</dd></div>
             <div><dt>{{t "about.fact.area.label"}}</dt><dd>{{t "about.fact.area.value"}}</dd></div>
+            <div><dt>{{t "about.fact.origin.label"}}</dt><dd>{{t "about.fact.origin.value"}}</dd></div>
           </dl>
           <div class="about-grid">
             <div class="about-card about-benefits">

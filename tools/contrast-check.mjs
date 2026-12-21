@@ -21,53 +21,41 @@ const purple = "#76428c";
 const lilac = "#b299d8";
 const mint = "#b1ffd3";
 const teal = "#0c5466";
-
-function overlay(foreground, background, alpha) {
-  const fg = hexToRgb(foreground);
-  const bg = hexToRgb(background);
-  return `#${fg.map((v, i) => Math.round(v * alpha + bg[i] * (1 - alpha)).toString(16).padStart(2, "0")).join("")}`;
-}
-
-const raised = overlay(cream, teal, 0.07);
-const nestedRaised = overlay(cream, raised, 0.07);
-const pairs = [];
-for (const [band, bg] of [["cream", cream], ["lime", lime], ["mint", mint]]) {
-  pairs.push([`${band} body/headings`, "light", "default", purple, bg, 4.5]);
-  pairs.push([`${band} secondary/links`, "light", "default", teal, bg, 4.5]);
-}
-for (const [band, bg] of [["page", teal], ["raised band", raised], ["raised card", nestedRaised]]) {
-  pairs.push([`${band} body/headings`, "dark", "default", cream, bg, 4.5]);
-  pairs.push([`${band} secondary`, "dark", "default", lime, bg, 4.5]);
-  pairs.push([`${band} links`, "dark", "default", mint, bg, 4.5]);
-}
-pairs.push(
-  ["buy/FAQ text", "light", "default", cream, teal, 4.5],
-  ["buy/FAQ text", "dark", "default", cream, teal, 4.5],
+const deep = "#071f26";
+const pairs = [
+  ["hero, story, product, INCI, page text/headings/links", "light", "default", purple, cream, 4.5],
+  ["ingredient cards and buttons", "light", "default", purple, lime, 4.5],
+  ["marquee", "light", "default", lime, purple, 4.5],
+  ["hero/story/page headings", "dark", "default", lilac, deep, 4.5],
+  ["hero/product/story/INCI/page body", "dark", "default", lime, deep, 4.5],
+  ["page secondary/links", "dark", "default", mint, deep, 4.5],
+  ["ingredient card body", "dark", "default", lime, teal, 4.5],
+  ["ingredient card titles", "dark", "default", mint, teal, 4.5],
+  ["button text", "dark", "default", deep, mint, 4.5],
+  ["marquee/header/footer/buy/FAQ text", "light", "default", lime, teal, 4.5],
+  ["marquee/header/footer/buy/FAQ text", "dark", "default", lime, teal, 4.5],
   ["buy/FAQ links and markers", "light", "default", mint, teal, 4.5],
   ["buy/FAQ links and markers", "dark", "default", mint, teal, 4.5],
-  ["light button", "light", "default", purple, lime, 4.5],
-  ["dark button", "dark", "default", teal, mint, 4.5],
-  ["decorative large display", "dark", "default", lilac, teal, 3],
-);
+];
 
 const themes = {
   light: {
-    footer: [teal, cream],
+    footer: [purple, cream],
     contact: [mint, teal],
     navCta: [purple, lime],
     header: [purple, cream],
     headerHover: [purple, lime],
     themeToggle: [purple, cream],
-    faq: [cream, teal],
+    faq: [lime, teal],
   },
   dark: {
     footer: [mint, teal],
     contact: [mint, teal],
-    navCta: [teal, mint],
-    header: [cream, teal],
-    headerHover: [cream, raised],
-    themeToggle: [cream, teal],
-    faq: [cream, teal],
+    navCta: [deep, mint],
+    header: [lime, teal],
+    headerHover: [lime, teal],
+    themeToggle: [lime, teal],
+    faq: [lime, teal],
   },
 };
 

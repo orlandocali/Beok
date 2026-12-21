@@ -86,131 +86,27 @@ if (!window.gsap || !window.ScrollTrigger) {
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   const root = document.documentElement;
-  const header = document.querySelector("header");
-  const heroSlide = document.querySelector(".exploded-hero");
-  const explodedArt = document.querySelector(".exploded-art");
-  const layers = gsap.utils.toArray(".exploded-layer");
-  const layerByName = new Map(layers.map((layer) => [layer.dataset.layer, layer]));
-
-  // Physical top-to-bottom order of the stack, so layers never cross each other.
-  const spreadOrder = ["cream", "coconut", "almond", "cornstarch", "bicarbonate", "beeswax", "jar"];
   const REVEAL_FROM = { autoAlpha: 0, y: 24 };
   const REVEAL_TO = { autoAlpha: 1, y: 0, duration: 0.65, ease: "power2.out" };
-
-  const delayOf = (element, index) => {
-    const delay = Number.parseFloat(getComputedStyle(element).getPropertyValue("--d"));
-    return Number.isFinite(delay) ? delay : index * 0.08;
-  };
-
   const media = gsap.matchMedia();
   media.add(
-    {
-      reduceMotion: "(prefers-reduced-motion: reduce)",
-      desktop: "(min-width: 1001px)",
-      mobile: "(max-width: 1000px)",
-    },
+    { reduceMotion: "(prefers-reduced-motion: reduce)", motion: "(prefers-reduced-motion: no-preference)" },
     (context) => {
-      const { reduceMotion, desktop, mobile } = context.conditions;
       const reveals = gsap.utils.toArray(".rv");
-
-      if (reduceMotion) {
-        root.classList.remove("motion-ready", "exploded-motion");
-        gsap.set([...reveals, ...layers], { clearProps: "transform,opacity,visibility" });
+      if (context.conditions.reduceMotion) {
+        gsap.set(reveals, { clearProps: "transform,opacity,visibility" });
         return;
       }
-
       root.classList.add("motion-ready");
-      if (desktop) root.classList.add("exploded-motion");
-
-      // 1) Pinned exploded view FIRST: ScrollTriggers must be created in page
-      //    order so everything below the hero accounts for the pin spacing.
-      if (desktop && heroSlide && explodedArt) {
-        gsap.set(layers, { y: 0, rotation: 0, autoAlpha: 1 });
-
-        const lid = layerByName.get("lid");
-        const lidRotation =
-          Number.parseFloat(getComputedStyle(lid).getPropertyValue("--static-rotation")) || -6;
-        const spreadY = (layer) => () =>
-          explodedArt.offsetHeight * Number(layer.dataset.spread);
-
-        const timeline = gsap.timeline({
-          defaults: { ease: "power1.inOut" },
-          scrollTrigger: {
-            trigger: heroSlide,
-            start: () =>
-              Math.max(
-                0,
-                heroSlide.getBoundingClientRect().top + window.scrollY - header.offsetHeight,
-              ),
-            end: () => `+=${Math.round(window.innerHeight * 2)}`,
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.6,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            refreshPriority: 1,
-          },
-        });
-
-        timeline.to(lid, { y: spreadY(lid), rotation: lidRotation, duration: 0.6 }, 0);
-        spreadOrder.forEach((name, index) => {
-          const layer = layerByName.get(name);
-          if (layer) timeline.to(layer, { y: spreadY(layer), duration: 0.6 }, 0.25 + index * 0.2);
-        });
-        // Hold the finished composition while the visitor reads it.
-        timeline.to({}, { duration: 0.6 });
-      }
-
-      // 2) Reveals: hero plays on load, everything else per element when it
-      //    actually enters the viewport (not when its parent does).
-      const heroReveals = reveals.filter((el) => heroSlide && heroSlide.contains(el));
-      const sectionReveals = reveals.filter((el) => !heroSlide || !heroSlide.contains(el));
-
-      gsap.fromTo(heroReveals, REVEAL_FROM, {
-        ...REVEAL_TO,
-        delay: (index, element) => delayOf(element, index),
-      });
-
-      gsap.set(sectionReveals, REVEAL_FROM);
-      ScrollTrigger.batch(sectionReveals, {
+      gsap.set(reveals, REVEAL_FROM);
+      ScrollTrigger.batch(reveals, {
         start: "top 90%",
         once: true,
         interval: 0.1,
         batchMax: 6,
         onEnter: (batch) => gsap.to(batch, { ...REVEAL_TO, stagger: 0.08 }),
       });
-
-      // 3) Mobile / tablet: no pin. Layers fade in and settle into the same
-      //    final spread the desktop timeline ends on.
-      if (mobile && explodedArt) {
-        const staticOffset = (layer) =>
-          (layer.offsetHeight *
-            Number.parseFloat(getComputedStyle(layer).getPropertyValue("--static-y"))) /
-          100;
-        const mobileTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: explodedArt,
-            start: "top 82%",
-            toggleActions: "play none none none",
-            invalidateOnRefresh: true,
-          },
-        });
-
-        layers.forEach((layer, index) => {
-          mobileTimeline.fromTo(
-            layer,
-            { autoAlpha: 0, y: () => staticOffset(layer) + 22 },
-            { autoAlpha: 1, y: () => staticOffset(layer), duration: 0.3, ease: "power2.out" },
-            index * 0.15,
-          );
-        });
-      }
-
-      // Cleanup when a media condition changes (GSAP does not undo class
-      // changes or observers by itself).
-      return () => {
-        root.classList.remove("motion-ready", "exploded-motion");
-      };
+      return () => root.classList.remove("motion-ready");
     },
   );
 

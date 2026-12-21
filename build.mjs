@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, open, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,6 +12,35 @@ if (args.length !== 1 || (env !== "staging" && env !== "production")) {
 
 const config = JSON.parse(await readFile(path.join(root, "site.config.json"), "utf8"));
 const template = await readFile(path.join(root, "src", "index.template.html"), "utf8");
+async function heroVariants(source, prefix, requested) {
+  const file = await open(path.join(root, "assets", "img", source), "r");
+  const header = Buffer.alloc(24);
+  try {
+    const { bytesRead } = await file.read(header, 0, header.length, 0);
+    if (bytesRead !== 24 || !header.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
+      throw new Error(`Invalid hero PNG: ${source}`);
+    }
+  } finally {
+    await file.close();
+  }
+  const width = header.readUInt32BE(16);
+  const height = header.readUInt32BE(20);
+  const widths = [...new Set([
+    ...requested.filter((value) => value <= width),
+    ...(width < Math.max(...requested) ? [width] : []),
+  ])].sort((a, b) => a - b);
+  for (const value of widths) {
+    await access(path.join(root, "assets", "img", `${prefix}-${value}.webp`));
+  }
+  return {
+    width,
+    height,
+    src: `/assets/img/${prefix}-${widths.at(-1)}.webp`,
+    srcset: widths.map((value) => `/assets/img/${prefix}-${value}.webp ${value}w`).join(", "),
+  };
+}
+const desktopHero = await heroVariants("main.png", "hero-desktop", [1280, 1920, 2560, 3200]);
+const mobileHero = await heroVariants("main_mobile.png", "hero-mobile", [640, 900, 1200]);
 const siteUrl = config.siteUrl[env];
 if (!siteUrl) throw new Error(`Missing siteUrl for ${env}`);
 if (config.defaultLocale !== "es") throw new Error("The default locale must remain es");
@@ -187,6 +216,11 @@ function render(locale) {
     robots: env === "staging" ? "noindex, nofollow"
       : locale.config.status === "preview" ? "noindex, follow" : "index, follow",
     ogImage,
+    heroDesktopSrc: desktopHero.src,
+    heroDesktopSrcset: desktopHero.srcset,
+    heroMobileSrcset: mobileHero.srcset,
+    heroWidth: desktopHero.width,
+    heroHeight: desktopHero.height,
     whatsappUrl,
     email: config.contact.email,
     emailUrl: `mailto:${config.contact.email}`,
@@ -265,7 +299,11 @@ for (const locale of loadedLocales) {
   if (locale.config.status === "reviewed") pageUrls.push(canonical);
 }
 
-await cp(path.join(root, "assets"), path.join(outputDir, "assets"), { recursive: true });
+await cp(path.join(root, "assets"), path.join(outputDir, "assets"), {
+  recursive: true,
+  filter: (source) => !(path.dirname(source) === path.join(root, "assets", "img") &&
+    /^main(?:_mobile)?\.(?:png|jpe?g)$/i.test(path.basename(source))),
+});
 const headers = await readFile(path.join(root, "_headers"), "utf8");
 const stagingHeaders = env === "staging"
   ? "\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n"

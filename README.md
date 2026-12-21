@@ -123,20 +123,42 @@ background hex, and required ratio (4.5 for normal text or 3 for large text and 
 
 To regenerate responsive WebP variants during development, run
 `python tools/generate-image-variants.py` (requires Pillow; no browser/runtime dependency).
-The script uses Lanczos resizing and WebP quality 82 (75 for hero-layer variants,
-with alpha quality 100). The owner-supplied
+The script uses Lanczos resizing and WebP quality 82 (75 for legacy layer variants).
+The owner-supplied
 `assets/img/presentacion.jpg` is converted to the existing
 `assets/img/beok-jar-box.webp` path and its responsive variants.
 
 Structured data must match visible page content. Do not invent prices or ratings.
 
-To re-encode hero layers during development, run `python tools/compress-layer-images.py`
-(requires Pillow). The tool replaces only smaller WebP candidates whose mean RGBA
-11×11 SSIM is at least 0.99; other source files remain unchanged.
+### Hero images
+
+The hero is a static responsive photo. Replace `assets/img/main.png` with a
+3200×1800 desktop image (minimum 2400×1350) and `assets/img/main_mobile.png`
+with a 1200×1800 mobile image (minimum 1080×1620), then run
+`python tools/generate-hero-variants.py`. The script never upscales and produces
+WebP variants at quality 78 desktop and 72 mobile. Source PNGs are excluded from
+the build; rerun the script after every replacement.
+
+### Color roles
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Page | cream `#fefef5` | deep teal `#071f26` |
+| Headings | purple `#76428c` | lilac `#b299d8` on page |
+| Body | purple | lime `#e7ffc8` |
+| Secondary and links | purple | mint `#b1ffd3` |
+| Buttons | lime / purple text | mint / deep teal text |
+| Cards | lime / purple text | teal `#0c5466` / lime body, mint title |
+| Marquee | purple / lime | teal / lime |
+| Buy and FAQ | teal / lime, mint links | teal / lime, mint links |
+| Header and footer | cream / purple | teal / lime, mint links |
+
+Deep teal `#071f26` is the only color outside the six approved palette colors.
+Lilac on teal or on light backgrounds is decoration only, not text.
 
 ## Visual motion and performance
 
-The Release 3 motion system is intentionally small:
+The hero has no animation. The remaining motion system is intentionally small:
 
 - Reveal once on entry with `IntersectionObserver`, then unobserve or stop listening.
 - Animate only `transform` and `opacity`. Ingredient SVG strokes may animate
@@ -147,19 +169,13 @@ The Release 3 motion system is intentionally small:
   blur, large element filter, or blanket `will-change`.
 - The two marquees are the only looping animations; the observer pauses either
   one while its band is offscreen.
-- Do not change the GSAP exploded-hero timeline or mobile layer settle unless
-  that system is explicitly re-baselined.
-
-Budgets are measured from the Release 2 baseline in
-`perf/baseline-release2.json`: no more than 45 KB added transfer (display font
-30 KB, all other additions 15 KB), 1 KB added raw JS, 4 KB added Brotli HTML
-per page, no LCP increase beyond 100 ms, no CLS, rAF p95 no more than +2 ms,
-and frames over 33 ms no more than +1 percentage point.
+The photo hero changes first-view transfer and LCP, so performance must be
+re-baselined before comparing future changes.
 
 Run:
 
 ```text
-node build.mjs --env=production
+node tools/release.mjs --env=staging
 node tools/perf-probe.mjs --build=dist --url=/pt/?qa=final --out=perf/candidate.json
 node tools/perf-probe.mjs --compare perf/baseline-release2.json perf/candidate.json
 node tools/font-coverage.mjs

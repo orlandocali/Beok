@@ -38,7 +38,14 @@ test("local server rebuilds and reloads after a source edit", { timeout: 30000 }
     const base = `http://127.0.0.1:${port}`;
     const page = await fetch(`${base}/en/`);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /EventSource\("\/__beok_reload"\)/);
+    const html = await page.text();
+    assert.match(html, /EventSource\("\/__beok_reload"\)/);
+    assert.match(html, /<picture class="hero-picture">/);
+    assert.match(html, /hero-mobile-640\.webp 640w/);
+    assert.doesNotMatch(html, /exploded-layer|hero\.titleFirst|scene\.label/);
+    assert.equal((await fetch(`${base}/assets/img/main.png`)).status, 404);
+    assert.equal((await fetch(`${base}/assets/img/main_mobile.png`)).status, 404);
+    assert.equal((await fetch(`${base}/assets/img/hero-mobile-640.webp`)).status, 200);
     const css = await fetch(`${base}/assets/css/styles.css`);
     assert.match(css.headers.get("content-type"), /^text\/css/);
     assert.equal((await fetch(`${base}/missing`)).status, 404);
